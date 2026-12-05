@@ -1,5 +1,5 @@
 ---
-name: "integrating-revenuecat"
+name: revenuecat-flutter
 description: "Integrates RevenueCat in-app purchases and subscriptions into Flutter apps using `purchases_flutter` (v11.x). Use when implementing paywalls, checking entitlements via `CustomerInfo`, configuring `PurchasesConfiguration` for iOS or Android, displaying paywalls with `purchases_ui_flutter`, handling purchase errors via `PurchasesErrorHelper`, restoring purchases, integrating RevenueCat with Riverpod or Bloc, presenting the Customer Center, handling web purchase redemption, or calling `Purchases.logIn` for cross-device purchase sync."
 metadata:
   last_modified: "2026-04-27 17:41:00 (GMT+8)"

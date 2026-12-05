@@ -1,5 +1,5 @@
 ---
-name: "configuring-github-actions"
+name: github-actions
 description: "Configures GitHub Actions CI/CD workflows for Flutter projects. Use when creating or editing `.github/workflows/` YAML files for Flutter, integrating subosito/flutter-action, automating `flutter test`, `flutter analyze`, or `dart format` on push or pull_request events, running build_runner in CI, building Android AAB or iOS IPA artifacts, managing keystore or signing secrets in GitHub Secrets, or combining GitHub Actions with Fastlane or Codemagic for the deployment stage."
 metadata:
   last_modified: "2026-04-01 14:35:00 (GMT+8)"

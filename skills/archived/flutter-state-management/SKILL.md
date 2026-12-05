@@ -1,5 +1,5 @@
 ---
-name: "flutter-state-management"
+name: flutter-state-management
 description: "State management architecture for Flutter using Riverpod, Provider, and BLoC patterns. Use when choosing a state solution, implementing reactive state, resolving rebuild issues, or structuring MVVM/BLoC architecture."
 metadata:
   last_modified: "2026-03-12 11:18:17 (GMT+8)"

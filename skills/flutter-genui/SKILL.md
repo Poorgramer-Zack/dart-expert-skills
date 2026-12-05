@@ -1,5 +1,5 @@
 ---
-name: "generating-flutter-ui"
+name: flutter-genui
 description: "Generative UI (GenUI) for Flutter with the genui 0.10 package (SurfaceController, A2uiTransportAdapter, Conversation, Surface) and an LLM backend such as Firebase AI Logic (firebase_ai). Use when the layout must come from model output, for chat-based UI generation, prompt-to-UI systems, or AI-driven dashboards. Do not use for static screens."
 metadata:
   last_modified: "2026-11-10"

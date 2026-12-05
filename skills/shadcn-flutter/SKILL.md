@@ -1,5 +1,5 @@
 ---
-name: "building-shadcn-flutter-ui"
+name: shadcn-flutter
 description: "shadcn_ui (pub package) component library for building accessible, themed Flutter interfaces. Use when integrating shadcn components, configuring design system theming, or building consistent widget layouts."
 metadata:
   last_modified: "2026-04-01 14:35:00 (GMT+8)"

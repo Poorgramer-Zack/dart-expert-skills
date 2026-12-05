@@ -1,5 +1,5 @@
 ---
-name: "applying-effective-dart"
+name: effective-dart
 description: "Dart 3 modern features (through 3.10) and Effective Dart best practices including records, patterns, sealed classes, dot shorthands, null-aware collection elements, and wildcard variables. Use when adopting Dart 3.7+ syntax, using dot shorthands for enums or static members, using null-aware elements in lists or maps, using wildcard _ parameters, improving code quality, or reviewing Dart code conventions."
 metadata:
   last_modified: "2026-04-01 17:00:00 (GMT+8)"

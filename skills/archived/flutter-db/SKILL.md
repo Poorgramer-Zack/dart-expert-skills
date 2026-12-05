@@ -1,5 +1,5 @@
 ---
-name: "flutter-db"
+name: flutter-db
 description: "Local database and persistence selection for Flutter including SharedPreferences, SecureStorage, Hive, and Drift. Use when implementing offline storage, encrypted data persistence, or choosing between key-value and relational local databases."
 metadata:
   last_modified: "2026-03-12 11:18:17 (GMT+8)"

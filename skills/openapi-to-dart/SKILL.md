@@ -1,5 +1,5 @@
 ---
-name: "implementing-openapi-in-dart"
+name: openapi-to-dart
 description: "Reads an OpenAPI 3.0 specification and manually implements a type-safe Dart API layer using Dio for HTTP, Freezed or Equatable for models, and json_serializable for serialisation. Use when given an OpenAPI/Swagger file (JSON or YAML) and asked to implement the API in Flutter/Dart, create Dart models from an API schema, build a Dio API client, implement endpoints from a spec, convert openapi to dart, or set up a data/network layer from an API contract. Handles $ref resolution, oneOf union types, enums, query params, request bodies, and DioException error mapping."
 metadata:
   last_modified: "2026-04-27 17:41:00 (GMT+8)"

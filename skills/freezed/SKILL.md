@@ -1,5 +1,5 @@
 ---
-name: "generating-freezed-models"
+name: freezed
 description: "Generates immutable Dart data classes, sealed union types, and deep copyWith using Freezed (v3.2.x) with optional json_serializable integration. Use when creating DTOs, API response models, app state classes, or any model requiring immutability, pattern matching, or JSON serialization. Activates on: @freezed annotation, freezed_annotation import, immutable data class request, copyWith deep nesting, union/sealed types for loading/data/error states, generic response wrappers, or build_runner code generation for models."
 metadata:
   last_modified: "2026-04-27 17:41:00 (GMT+8)"

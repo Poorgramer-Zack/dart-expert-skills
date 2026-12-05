@@ -1,5 +1,5 @@
 ---
-name: "deploying-with-fastlane"
+name: fastlane
 description: "Automates Flutter iOS and Android deployment using Fastlane. Use when setting up `fastlane match` for iOS certificate and provisioning profile management, automating TestFlight uploads via `upload_to_testflight`, pushing Android releases to Google Play via `upload_to_play_store`, auto-incrementing build numbers, writing Fastfile lanes for Flutter release workflows, integrating Fastlane with GitHub Actions or Codemagic, or configuring App Store Connect API Key and Google Play Service Account JSON credentials."
 metadata:
   last_modified: "2026-04-01 14:35:00 (GMT+8)"

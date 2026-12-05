@@ -1,5 +1,5 @@
 ---
-name: "developing-serverpod-backend"
+name: serverpod
 description: "Develops full-stack Dart backends using the Serverpod framework with PostgreSQL, Redis, and Docker. Use when building type-safe API endpoints, defining YAML data models, configuring Serverpod auth, writing server-side tests, running database migrations, deploying to Docker/AWS/GCP, or creating database-less servers for stateless proxy/BFF endpoints."
 metadata:
   last_modified: "2026-04-01 14:35:00 (GMT+8)"

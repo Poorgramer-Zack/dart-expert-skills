@@ -1,5 +1,5 @@
 ---
-name: "configuring-codemagic"
+name: codemagic
 description: "Configures Codemagic CI/CD pipelines for Flutter using `codemagic.yaml`. Use when setting up automated Flutter builds on Codemagic, configuring iOS code signing without Fastlane Match, deploying to App Store Connect or Google Play from Codemagic, caching pub dependencies in Codemagic, setting up encrypted environment variable groups, running tests with Codemagic's test dashboard, or choosing between Codemagic and GitHub Actions + Fastlane for a Flutter CI/CD pipeline."
 metadata:
   last_modified: "2026-04-01 14:35:00 (GMT+8)"

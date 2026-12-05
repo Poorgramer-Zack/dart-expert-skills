@@ -1,5 +1,5 @@
 ---
-name: "building-jaspr-web-apps"
+name: jaspr
 description: "Builds SEO-friendly web applications with Dart using the Jaspr framework. Use when creating Dart-based websites, blogs, or landing pages requiring semantic HTML output; implementing server-side rendering (SSR) or static site generation (SSG); adding Tailwind CSS via jaspr_tailwind; routing with jaspr_router; testing components with jaspr_test; or building full-stack Dart web apps where Flutter Web's canvas rendering is unsuitable."
 metadata:
   last_modified: "2026-04-27 17:41:00 (GMT+8)"

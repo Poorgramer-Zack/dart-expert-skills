@@ -1,5 +1,5 @@
 ---
-name: "integrating-supabase"
+name: supabase
 description: "Supabase Flutter integration for PostgreSQL, Auth, Realtime subscriptions, Storage, Edge Functions, and Row Level Security. Use when building backend features with supabase_flutter or configuring database policies."
 metadata:
   last_modified: "2026-04-01 14:35:00 (GMT+8)"

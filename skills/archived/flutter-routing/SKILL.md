@@ -1,5 +1,5 @@
 ---
-name: "flutter-routing"
+name: flutter-routing
 description: "Declarative routing and navigation for Flutter using GoRouter and AutoRoute. Use when implementing navigation guards, nested routes, type-safe routing, or deep link handling."
 metadata:
   last_modified: "2026-03-12 11:18:17 (GMT+8)"

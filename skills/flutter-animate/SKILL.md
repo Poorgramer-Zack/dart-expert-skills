@@ -1,5 +1,5 @@
 ---
-name: "animating-flutter-widgets"
+name: flutter-animate
 description: "Declarative animation patterns using flutter_animate v4.5.x with composable effects (fade, scale, slide, shimmer, shake, blur), GLSL fragment shaders, and scroll-synchronized animations. Use this skill for adding UI animations and transitions, building staggered or sequenced effects, creating custom animation effects, fixing animation jank or performance issues, implementing shimmer loading states, or adding scroll-driven animations. Supports delays, curves, adaptive effects, and easy extension method chaining (.animate())."
 metadata:
   last_modified: "2026-04-01 14:35:00 (GMT+8)"
