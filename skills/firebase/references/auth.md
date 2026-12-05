@@ -140,9 +140,18 @@ Future<UserCredential?> signInWithFacebook() async {
   final result = await FacebookAuth.instance.login();
   if (result.status != LoginStatus.success) return null;
 
-  final credential = FacebookAuthProvider.credential(
-    result.accessToken!.tokenString,
-  );
+  final token = result.accessToken!;
+  final OAuthCredential credential;
+  if (token is LimitedToken) {
+    // Limited Login (ATT denied): FacebookAuthProvider only accepts a classic
+    // access token, so exchange the OIDC token instead.
+    credential = OAuthProvider('facebook.com').credential(
+      idToken: token.tokenString,
+      rawNonce: token.nonce,
+    );
+  } else {
+    credential = FacebookAuthProvider.credential(token.tokenString);
+  }
   return FirebaseAuth.instance.signInWithCredential(credential);
 }
 ```

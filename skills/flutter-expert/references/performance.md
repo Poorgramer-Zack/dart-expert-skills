@@ -57,7 +57,7 @@ Evaluate the target application using the following decision tree to determine t
 
    *integration_test/scrolling_test.dart*:
    ```dart
-   import 'package:flutter/material.dart';
+   import 'package:material_ui/material_ui.dart';
    import 'package:flutter_test/flutter_test.dart';
    import 'package:integration_test/integration_test.dart';
    import 'package:your_package/main.dart';
@@ -130,8 +130,8 @@ Evaluate the target application using the following decision tree to determine t
    *   Avoid `ShrinkWrap: true` on scrollables unless absolutely necessary.
 
 5. **Handle Framework Breaking Changes (Validate-and-Fix)**
-   Ensure the application complies with recent Flutter optimization changes regarding `LayoutBuilder` and `OverlayEntry`. These widgets no longer rebuild implicitly.
-   *   **Validate:** Check if `LayoutBuilder` or `OverlayEntry` UI fails to update.
+   Ensure the application complies with recent Flutter optimization changes regarding `OverlayEntry` and route changes. They no longer rebuild implicitly.
+   *   **Validate:** Check if `OverlayEntry` or route-driven UI fails to update.
    *   **Fix:** Wrap the state modification triggering the update in an explicit `setState`.
 
    ```dart

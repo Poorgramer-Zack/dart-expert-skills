@@ -1,11 +1,11 @@
 ---
 name: flutter-riverpod
-description: "Implements Riverpod (v3.3.x) compile-safe state management for Flutter apps. Use when implementing @riverpod code generation providers, handling AsyncValue loading/error/data states, using ref.watch/ref.read/ref.listen, setting up ProviderScope, writing Notifier/AsyncNotifier classes, using FutureProvider/StreamProvider, applying autoDispose and family modifiers, combining providers, testing providers in isolation, scoping rebuilds with Consumer instead of ConsumerWidget, using ref.watch with select() for field-level precision, migrating from StateNotifierProvider or Riverpod 2.x patterns, handling Notifier resource lifecycle with ref.onDispose, or using experimental Mutation and offline persistence APIs."
+description: "Implements Riverpod (v3.5.x) compile-safe state management for Flutter apps. Use when implementing @riverpod code generation providers, handling AsyncValue loading/error/data states, using ref.watch/ref.read/ref.listen, setting up ProviderScope, writing Notifier/AsyncNotifier classes, using FutureProvider/StreamProvider, applying autoDispose and family modifiers, combining providers, testing providers in isolation, scoping rebuilds with Consumer instead of ConsumerWidget, using ref.watch with select() for field-level precision, migrating from StateNotifierProvider or Riverpod 2.x patterns, handling Notifier resource lifecycle with ref.onDispose, or using experimental Mutation and offline persistence APIs."
 metadata:
   last_modified: "2026-04-27 17:41:00 (GMT+8)"
 ---
 
-# Riverpod State Management (v3.3.x)
+# Riverpod State Management (v3.5.x)
 
 ## Goal
 Implement compile-time safe, context-free state management using Riverpod. Use `@riverpod` code generation for all new code — the generator handles auto-dispose, family, and type safety automatically.
@@ -23,7 +23,7 @@ dependencies:
 dev_dependencies:
   build_runner: ^2.17.1
   riverpod_generator: ^4.0.10
-  # riverpod_lint is not compatible with riverpod_generator 4.0.8+ (analyzer conflict); see the lint variant below
+  riverpod_lint: ^3.2.0
 ```
 
 **Manual only** (no code generation):
@@ -32,17 +32,12 @@ dependencies:
   flutter_riverpod: ^3.5.0
 ```
 
-> **Lint variant (verified with `dart pub get` on Flutter 3.47.9):** `riverpod_lint` and `custom_lint` cannot be combined with `riverpod_generator` 4.0.8+. `riverpod_generator` 4.0.0+1 still resolves with `riverpod_lint` 3.1.0 (verified). Use this set when you need lint rules:
+> **Lint setup (verified with `dart pub get`):** `riverpod_lint` 3.1.0+ uses the analyzer plugin mechanism (`analysis_server_plugin`) instead of `custom_lint`, so it works with `riverpod_generator` 4.0.10. This set resolves together with `freezed` 4.0.3. Enable the plugin in `analysis_options.yaml`:
 > ```yaml
-> flutter_riverpod: ^3.0.3
-> riverpod_annotation: ^3.0.3
-> riverpod_generator: ^3.0.3
-> riverpod_lint: ^3.0.3
-> custom_lint: ^0.8.1
-> build_runner: ^2.15.1   # 2.16+ needs analyzer 14, which conflicts with custom_lint
-> freezed: ^3.2.3
-> json_serializable: ^6.11.2
+> plugins:
+>   riverpod_lint: ^3.2.0
 > ```
+> Analyzer floor: `build_runner` 2.16.1 needs analyzer >=13.3; 2.17.1 needs >=14.3.
 
 ### Phase 2: Setup ProviderScope
 

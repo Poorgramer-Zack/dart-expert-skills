@@ -8,7 +8,7 @@ metadata:
 # Serverpod Authentication & Social Sign-In
 
 ## Goal
-Implement a production-ready authentication system in Serverpod. This includes setting up the built-in `serverpod_auth` module, configuring social identity providers (Google, Apple, Firebase, Facebook), and ensuring secure session management via JWT or Server-side sessions.
+Implement a production-ready authentication system in Serverpod. This includes setting up the built-in `serverpod_auth_idp_server` module, configuring social identity providers (Google, Apple, Firebase, Facebook), and ensuring secure session management via JWT or Server-side sessions.
 
 ---
 
@@ -18,7 +18,7 @@ Implement a production-ready authentication system in Serverpod. This includes s
 Add the auth module to your server's `pubspec.yaml`:
 ```yaml
 dependencies:
-  serverpod_auth_idp_server: ^4.1.1 # Match your Serverpod version
+  serverpod_auth_idp_server: ^4.2.0 # Match your Serverpod version
 ```
 
 ### 2. Token Manager — Session vs JWT
@@ -54,7 +54,7 @@ void run(List<String> args) async {
       GoogleIdpConfigFromPasswords(),
       AppleIdpConfigFromPasswords(),
       FacebookIdpConfigFromPasswords(),
-      // PasskeyIdpConfigFromPasswords(), // Experimental: FIDO2 Passkey
+      // PasskeyIdpConfigFromPasswords(), // Optional: FIDO2 Passkey (status UNVERIFIED)
     ],
   );
 
@@ -102,6 +102,10 @@ All secrets must be defined here (or as `SERVERPOD_PASSWORD_<key>=value` environ
 | `appleKeyId` | Apple IDP | 10-character Key ID from Apple Developer Portal |
 | `appleServiceIdentifier` | Apple IDP | Service ID identifier (for web/Android callback) |
 | `appleBundleIdentifier` | Apple IDP | Your iOS Bundle ID |
+| `appleRedirectUri` | Apple IDP | Full callback URL registered in the Apple Service ID (required by `AppleIdpConfigFromPasswords`) |
+| `appleWebRedirectUri` | Apple IDP (web) | Optional web-specific callback URL |
+| `appleAndroidPackageIdentifier` | Apple IDP (Android) | Optional Android package identifier |
+| `passkeyHostname` | Passkey IDP | Relying-party hostname for passkeys; required when `PasskeyIdpConfigFromPasswords` is enabled |
 | `facebookAppId` | Facebook IDP | Facebook App ID from Meta Console |
 | `facebookAppSecret` | Facebook IDP | Facebook App Secret from Meta Console |
 | `firebaseServiceAccountKey` | Firebase bridge | Full Firebase service account JSON |
@@ -117,6 +121,10 @@ development:
   appleKey: '-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----'
   appleTeamId: 'ABCDE12345'
   appleKeyId: 'FGHIJ67890'
+  appleRedirectUri: 'https://yourdomain.com/auth/callback'
+  # appleWebRedirectUri: 'https://yourdomain.com/auth/callback'  # optional (web)
+  # appleAndroidPackageIdentifier: 'com.example.app'  # optional (Android)
+  # passkeyHostname: 'yourdomain.com'  # required only if Passkey IDP is enabled
   facebookAppId: '1234567890'
   facebookAppSecret: 'your-app-secret'
 ```
@@ -158,15 +166,24 @@ void main() async {
     ..connectivityMonitor = FlutterConnectivityMonitor()
     ..authSessionManager = FlutterAuthSessionManager();
 
-  // Restore session and initialize social services
+  // Restore session and initialize social services.
+  // Supply these values via --dart-define in CI instead of hardcoding them.
   await client.auth.initialize();
-  client.auth.initializeGoogleSignIn();
-  client.auth.initializeAppleSignIn();
+  client.auth.initializeGoogleSignIn(
+    // Required on web; omitting it throws ArgumentError.
+    redirectUri: Uri.parse('https://yourdomain.com/auth/callback'),
+  );
+  client.auth.initializeAppleSignIn(
+    // Required for web/Android: the Apple Service ID and callback URL.
+    serviceIdentifier: 'com.example.app.service',
+    redirectUri: Uri.parse('https://yourdomain.com/auth/callback'),
+  );
   client.auth.initializeFacebookSignIn(appId: 'YOUR_FB_APP_ID'); // appId required for Web/macOS
 
   runApp(const MyApp());
 }
 ```
+> Pass `GOOGLE_REDIRECT_URI`, `APPLE_SERVICE_ID`, and `APPLE_REDIRECT_URI` as `--dart-define` values in CI; the literals above are placeholders.
 
 ### 2. Using `SignInWidget`
 The easiest way to present social login buttons. It automatically detects enabled providers on the server.
@@ -224,8 +241,8 @@ dart run bin/main.dart --role maintenance --apply-migrations
 
 ## Constraints
 * **Passwords Hygiene**: NEVER commit `config/passwords.yaml`. Use `SERVERPOD_PASSWORD_<key>=value` environment variables for production.
-* **Migration Mandatory**: After adding `serverpod_auth`, you MUST run the full migration sequence above to create system tables.
+* **Migration Mandatory**: After adding `serverpod_auth_idp_server`, you MUST run the full migration sequence above to create system tables.
 * **Apple Callback**: `pod.configureAppleIdpRoutes()` must be called in `server.dart` for web/Android callback routes to function.
 * **Facebook Separate Package**: Facebook login on Flutter requires `serverpod_auth_idp_flutter_facebook` — NOT included in the core auth client.
 * **JWT Key Length**: `jwtHmacSha512PrivateKey` should be a long (≥64 chars) cryptographically random string.
-* **Passkey is Experimental**: `PasskeyIdpConfigFromPasswords` is available but not production-ready as of Serverpod 2.x.
+* **Passkey status (Serverpod 4.2)**: `PasskeyIdpConfigFromPasswords` is included in the official 4.2 examples. Its production-readiness status is UNVERIFIED — validate it before shipping.

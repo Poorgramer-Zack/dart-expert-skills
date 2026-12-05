@@ -7,10 +7,10 @@ Components shared across all axis-based chart types (LineChart, BarChart, Scatte
 | Property | Description | Default |
 |:---------|:-----------|:--------|
 | show | Show/hide all titles | `true` |
-| leftTitles | [AxisTitles](#axistitles) | `AxisTitles(sideTitles: SideTitles(reservedSize: 40, showTitles: true))` |
-| topTitles | [AxisTitles](#axistitles) | `AxisTitles(sideTitles: SideTitles(reservedSize: 6, showTitles: true))` |
-| rightTitles | [AxisTitles](#axistitles) | `AxisTitles(sideTitles: SideTitles(reservedSize: 40, showTitles: true))` |
-| bottomTitles | [AxisTitles](#axistitles) | `AxisTitles(sideTitles: SideTitles(reservedSize: 6, showTitles: true))` |
+| leftTitles | [AxisTitles](#axistitles) | `AxisTitles(sideTitles: SideTitles(reservedSize: 44, showTitles: true))` |
+| topTitles | [AxisTitles](#axistitles) | `AxisTitles(sideTitles: SideTitles(reservedSize: 30, showTitles: true))` |
+| rightTitles | [AxisTitles](#axistitles) | `AxisTitles(sideTitles: SideTitles(reservedSize: 44, showTitles: true))` |
+| bottomTitles | [AxisTitles](#axistitles) | `AxisTitles(sideTitles: SideTitles(reservedSize: 30, showTitles: true))` |
 
 ## AxisTitles
 
@@ -19,7 +19,7 @@ Components shared across all axis-based chart types (LineChart, BarChart, Scatte
 | axisNameSize | Size of axis name area | `16` |
 | axisNameWidget | Widget for axis name label | `null` |
 | sideTitles | [SideTitles](#sidetitles) for axis tick labels | `SideTitles()` |
-| drawBehindEverything | Draw titles behind chart (prevents tooltip overlap) | `true` |
+| drawBelowEverything | Draw titles below everything (prevents tooltip overlap) | `true` |
 | sideTitleAlignment | [SideTitleAlignment](#sidetitlealignment): `.outside`, `.border`, `.inside` | `.outside` |
 
 ## SideTitles
@@ -210,9 +210,9 @@ Base class for all touch/pointer events:
 
 | Property | Description | Default |
 |:---------|:-----------|:--------|
-| x | X value of touched spot | required |
-| y | Y value of touched spot | required |
-| AxisSpotIndicatorPainter | Custom painter for indicator | `AxisLinesIndicatorPainter()` |
+| x | X value of touched spot | `null` |
+| y | Y value of touched spot | `null` |
+| painter | `AxisSpotIndicatorPainter` for the indicator | required |
 
 ## FLHorizontalAlignment
 

@@ -61,14 +61,15 @@ Future<List<Photo>> getPhotos(String jsonString) async {
   return compute(_parsePhotos, jsonString);
 }
 
-// Top-level or static function only — closures are NOT supported by compute()
+// A top-level function is the simplest choice; a closure also works, but it
+// may capture more state than it needs.
 List<Photo> _parsePhotos(String jsonString) {
   final data = jsonDecode(jsonString) as List<Object?>;
   return data.cast<Map<String, Object?>>().map(Photo.fromJson).toList();
 }
 ```
 
-> **Constraint**: The callback must be a **top-level or static** function. Closures are not supported.
+> **Callback rules**: `compute()` is implemented as `Isolate.run(() => callback(message))`, so closures are supported. The callback and anything it captures must be sendable; avoid capturing `ReceivePort`, `DynamicLibrary`, or other objects with native resources.
 
 ---
 
@@ -214,37 +215,41 @@ for (var image in images) {
 worker.close();
 ```
 
-### ❌ Mistake #2: Sending Non-Serializable Data
+### ❌ Mistake #2: Capturing Unsendable State
 
-Only primitive types and certain objects can cross isolate boundaries.
+When the sender and receiver share code (`Isolate.spawn()` or `compute()`), almost any object can cross the boundary. The real risk is capturing an object that cannot be sent.
 
-**✅ Allowed Types:**
-- Primitives: `int`, `double`, `String`, `bool`, `null`
-- Collections: `List`, `Map`, `Set` (of serializable types)
-- Special: `SendPort`, `Capability`, `TransferableTypedData`
+**✅ How objects cross:**
+- Immutable objects (e.g. `String`) are shared by reference.
+- Mutable objects (including `Uint8List`) are copied.
+- `SendPort`, `Capability`, and `TransferableTypedData` can be sent.
 
-**❌ Forbidden (Will Throw):**
-- Classes/objects (unless implementing `Sendable` in Dart 3.3+)
-- Functions (except top-level/static)
-- Closures
+**❌ Not sendable (throws):**
+- Objects with native resources (open files, sockets, `DynamicLibrary`)
+- `ReceivePort`, `Finalizable`, `Finalizer`, `NativeFinalizer`, `UserTag`
+- Objects marked `@pragma('vm:isolate-unsendable')`
 
 **❌ BAD:**
 ```dart
-class User {
-  final String name;
-  User(this.name);
-}
-
-// CRASH: User is not serializable
-await compute(_process, User('Alice'));
+// CRASH: RandomAccessFile holds a native resource
+final file = File('data.json').openSync();
+await compute(_process, file);
 ```
 
 **✅ GOOD:**
 ```dart
-// Send primitive data
+// Send plain data; it is copied, and you do not need a serializer.
 await compute(_process, {'name': 'Alice'});
 
-// In worker, reconstruct object
+// For large byte buffers, move ownership instead of copying:
+final payload = TransferableTypedData.fromList([bytes]);
+Isolate.spawn(_worker, payload);
+
+void _worker(TransferableTypedData payload) {
+  final bytes = payload.materialize().asUint8List();
+  // ...
+}
+
 User _process(Map<String, dynamic> data) {
   return User(data['name'] as String);
 }
@@ -328,7 +333,8 @@ class Worker {
 ## Message Passing Rules
 
 - **Mutable objects are copied** when sent via `SendPort.send()` — mutating them in the worker does not affect the main isolate.
-- **Immutable objects** (e.g., `String`, unmodifiable `Uint8List`) send a *reference* for performance.
+- **Immutable objects** (e.g., `String`) are shared by reference.
+- **Large byte buffers** (`Uint8List`) are copied too; wrap them in `TransferableTypedData` to move the bytes without copying.
 - `Isolate.exit()` transfers ownership (zero-copy) — used internally by `Isolate.run()` and `compute()`.
 
 ---

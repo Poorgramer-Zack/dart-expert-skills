@@ -8,7 +8,7 @@ metadata:
 # Flutter Hooks Latest Version Best Practices Guide (v0.21.x)
 
 ## Goal
-`flutter_hooks` is a package developed by Remi Rousselet (author of Riverpod and Freezed). Its core philosophy stems from React Hooks. The current latest version is **0.21.3+1**.
+`flutter_hooks` is a package developed by Remi Rousselet (author of Riverpod and Freezed). Its core philosophy stems from React Hooks. The current latest version is **0.21.4**.
 
 Hooks primarily exist to solve the verbose boilerplate code brought about by `StatefulWidget`, and the extreme difficulty of reusing UI Logic across Widgets.
 
@@ -57,7 +57,7 @@ All Hooks **are only allowed to be called at the top level inside the `build` me
       return () => print('Equivalent to dispose (Executes before Widget destruction or before effect re-triggers)');
     }, []); // Passing [] ensures it runs only once
     ```
-*   **`useIsMounted()`**: Deprecated in flutter_hooks 0.21.x. Inside a `HookWidget` or `HookConsumerWidget`, check `context.mounted` after an `await` instead. Use the effect's cleanup function to cancel timers and subscriptions, which covers most cases.
+*   **`useIsMounted()`**: Deprecated in flutter_hooks 0.20.5. Inside a `HookWidget` or `HookConsumerWidget`, check `context.mounted` after an `await` instead. Use the effect's cleanup function to cancel timers and subscriptions, which covers most cases.
 
 #### 3.3 Auto-cleaning Controllers (Most Powerful Feature)
 Forget writing `controller.dispose()` manually! The following Hooks automatically create and destroy them behind the scenes for you:
@@ -65,7 +65,7 @@ Forget writing `controller.dispose()` manually! The following Hooks automaticall
 *   **`useAnimationController(duration: ...)`**
 *   **`useScrollController()`**
 *   **`usePageController()`**
-*   **`useTabController(length: 3)`**
+*   **`useTabController(initialLength: 3)`** (deprecated since 0.21.4; new projects should use the same-named hook from `package:material_hooks/material_hooks.dart`)
 *   **`useFocusNode()`**
 
 #### 3.4 Reactive Wrappers (Reactive Streams & Futures)

@@ -17,17 +17,18 @@ Implement type-safe routing using AutoRoute with compile-time code generation. A
 ```yaml
 dependencies:
   auto_route: ^11.2.0
+  material_ui: ^1.12.0
 
 dev_dependencies:
-  auto_route_generator: ^10.6.0  # 10.6 needs analyzer <14; incompatible with freezed 4
-  build_runner: ^2.17.1
+  auto_route_generator: ^10.6.0  # 10.6 needs analyzer <14 and build <5; cannot coexist with freezed 4 or build_runner 2.17.1
+  build_runner: ^2.16.1
 ```
 
 ### Phase 2: Annotate Pages
 
 ```dart
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 @RoutePage()
 class HomeScreen extends StatelessWidget {

@@ -26,6 +26,7 @@ Based on the [OHLC standard](https://en.wikipedia.org/wiki/Open-high-low-close_c
 
 | Property | Description | Default |
 |:---------|:-----------|:--------|
+| x | X position on the axis | required |
 | open | Open price value | required |
 | high | High price value | required |
 | low | Low price value | required |

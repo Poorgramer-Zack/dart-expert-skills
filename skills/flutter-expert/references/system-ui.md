@@ -17,6 +17,7 @@ Control the appearance of the status bar and navigation bar using `SystemUiOverl
 
 ```dart
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 SystemChrome.setSystemUIOverlayStyle(
   const SystemUiOverlayStyle(

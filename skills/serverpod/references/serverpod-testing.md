@@ -62,7 +62,7 @@ Add development dependencies in `pubspec.yaml`:
 ```yaml
 dev_dependencies:
   # Version must EXACTLY MATCH the serverpod version your project uses!
-  serverpod_test: ^4.1.1 
+  serverpod_test: ^4.2.0 
   test: ^1.33.0
 ```
 

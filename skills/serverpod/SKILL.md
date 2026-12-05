@@ -35,8 +35,8 @@ Implement business logic inside endpoint classes. Use session parameters for aut
 - [Endpoints & Database Guide](./references/endpoints-and-database.md) - Typed ORM queries, transactions, and API endpoint patterns.
 
 #### 2.2 Authentication & Caching
-Use the `serverpod_auth` module for token-based authentication. Configure Redis for caching to reduce repeated database queries.
-- [Authentication & Caching Guide](./references/auth-and-caching.md) - `serverpod_auth` setup, endpoint protection, and Redis caching.
+Use `serverpod_auth_idp_server` on the server and the matching `serverpod_auth_idp_flutter` client packages for token-based authentication. Configure Redis for caching to reduce repeated database queries.
+- [Authentication & Caching Guide](./references/auth-and-caching.md) - `serverpod_auth_idp_server` setup, endpoint protection, and Redis caching.
 
 #### 2.3 Database-less Backends
 Serverpod 4 has no separate Mini variant. For stateless proxy/BFF endpoints, create a server without a database: `serverpod create <name> --template server --no-database --no-redis --no-auth`.
@@ -63,6 +63,6 @@ Use `docker-compose` to orchestrate local and production environments. Configure
 - [Endpoints & Database Guide](./references/endpoints-and-database.md) - ORM, typed queries, API endpoints.
 
 ### Security, Scaling & Testing (Load During Phase 2/3)
-- [Authentication & Caching Guide](./references/auth-and-caching.md) - `serverpod_auth`, endpoint protection, Redis caching.
+- [Authentication & Caching Guide](./references/auth-and-caching.md) - `serverpod_auth_idp_server`, endpoint protection, Redis caching.
 - [Deployment & Docker Guide](./references/deployment-and-docker.md) - AWS/GCP, Docker, environment management.
 - [Testing Guide](./references/serverpod-testing.md) - Isolated database testing, endpoint simulation, auto-generated test utilities.

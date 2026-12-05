@@ -136,8 +136,8 @@ If Scenario C is selected, embed native views.
 
 1.  **Dart Implementation (iOS Example):**
     ```dart
-    import 'package:flutter/material.dart';
     import 'package:flutter/services.dart';
+    import 'package:flutter/widgets.dart';
 
     Widget buildNativeView() {
       const String viewType = '<platform-view-type>';
@@ -223,6 +223,6 @@ If Scenario D is selected, implement Wasm-compatible web integrations.
 ## Constraints
 *   **Thread Safety:** Whenever you invoke a channel method on the platform side destined for Flutter, you MUST invoke it on the platform's main/UI thread. Use `Handler(Looper.getMainLooper()).post` (Android) or `DispatchQueue.main.async` (iOS) if jumping from a background thread.
 *   **WebAssembly Compatibility:** DO NOT use `dart:html`, `dart:js`, or `package:js`. You MUST use `package:web` and `dart:js_interop` to ensure the app compiles to Wasm.
-*   **Wasm iOS Limitation:** Flutter compiled to Wasm currently CANNOT run on the iOS version of any browser due to WebKit limitations. Ensure fallback to JS compilation is maintained.
+*   **Wasm on iOS Browsers:** Flutter 3.50+ can run Wasm on WebKit (Safari 26.2+) when `wasmAllowList.webkit` is set to `true` in the `flutter_bootstrap.js` loader config. Without it, the loader falls back to dart2js; Safari 26.1 and earlier also fall back. Keep the JavaScript fallback path tested.
 *   **FFI Naming:** When implementing `build.dart` hooks for Apple platforms, dynamic libraries MUST have consistent filenames across all target architectures (e.g., do not use `lib_arm64.dylib`).
 *   **Platform View Performance:** Handling `SurfaceView` on Android via Platform Views is problematic and should be avoided when possible. Prefer `TextureLayerHybridComposition` for better Flutter rendering performance.

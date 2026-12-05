@@ -1,14 +1,14 @@
 ---
 name: freezed
-description: "Generates immutable Dart data classes, sealed union types, and deep copyWith using Freezed (v3.2.x) with optional json_serializable integration. Use when creating DTOs, API response models, app state classes, or any model requiring immutability, pattern matching, or JSON serialization. Activates on: @freezed annotation, freezed_annotation import, immutable data class request, copyWith deep nesting, union/sealed types for loading/data/error states, generic response wrappers, or build_runner code generation for models."
+description: "Generates immutable Dart data classes, sealed union types, and deep copyWith using Freezed (v4.0.x) with optional json_serializable integration. Use when creating DTOs, API response models, app state classes, or any model requiring immutability, pattern matching, or JSON serialization. Activates on: @freezed annotation, freezed_annotation import, immutable data class request, copyWith deep nesting, union/sealed types for loading/data/error states, generic response wrappers, or build_runner code generation for models."
 metadata:
   last_modified: "2026-04-27 17:41:00 (GMT+8)"
 ---
 
-# Freezed Guide (v3.2.x)
+# Freezed Guide (v4.0.x)
 
 ## Goal
-Generate immutable data classes, union types, and deep `copyWith` using Freezed v3.2.x. Complements Dart 3 `sealed` classes by adding `copyWith`, `==`/`hashCode`, and JSON serialization via `json_serializable`.
+Generate immutable data classes, union types, and deep `copyWith` using Freezed v4.0.x. Complements Dart 3 `sealed` classes by adding `copyWith`, `==`/`hashCode`, and JSON serialization via `json_serializable`.
 
 ## Instructions
 
@@ -22,7 +22,7 @@ dependencies:
 
 dev_dependencies:
   build_runner: ^2.17.1
-  freezed: ^4.0.3 # 4.x needs Dart 3.13+ and analyzer 14: conflicts with custom_lint/riverpod_lint and auto_route_generator
+  freezed: ^4.0.3 # 4.x needs Dart 3.13+ and analyzer 14; conflicts with custom_lint 0.8.1 and auto_route_generator, but works with riverpod_lint 3.1.0+
   json_serializable: ^6.15.2 # If mutual conversion with JSON is required
 ```
 
@@ -35,7 +35,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'user_model.freezed.dart';
 part 'user_model.g.dart'; // If utilizing JSON serialization
 
-// Freezed 3.x: prefer `sealed` modifier for exhaustive pattern matching
+// Freezed 4.x: prefer `sealed` modifier for exhaustive pattern matching
 @freezed
 sealed class UserModel with _$UserModel {
   const factory UserModel({
@@ -165,5 +165,5 @@ sealed class Event with _$Event {
 4. Default to `@freezed` (immutable); avoid `@unfreezed` in app state.
 
 ## Constraints
-* Generics with JSON: always add `@JsonSerializable(genericArgumentFactories: true)`.
+* Generics with JSON: always add `@Freezed(genericArgumentFactories: true)`.
 * Avoid `@unfreezed` in app state; use only for mutable form models where deep-copy performance is proven problematic.

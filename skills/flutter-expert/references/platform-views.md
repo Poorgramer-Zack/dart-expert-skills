@@ -34,7 +34,7 @@ If the user chose **Hybrid Composition** (Best fidelity, lower Flutter FPS):
 ```dart
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
@@ -68,7 +68,7 @@ Widget buildHybridAndroidView(BuildContext context, String viewType, Map<String,
 
 If the user chose **Texture Layer** (Best Flutter FPS, janky quick scrolling):
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 Widget buildTextureAndroidView(BuildContext context, String viewType, Map<String, dynamic> creationParams) {
@@ -133,7 +133,7 @@ iOS uses Hybrid Composition exclusively.
 
 **Dart Implementation:**
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 Widget buildIosView(BuildContext context, String viewType, Map<String, dynamic> creationParams) {
@@ -216,7 +216,7 @@ macOS uses Hybrid Composition. Note that gesture support is currently limited.
 
 **Dart Implementation:**
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 Widget buildMacOsView(BuildContext context, String viewType, Map<String, dynamic> creationParams) {

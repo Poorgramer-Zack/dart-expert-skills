@@ -34,25 +34,16 @@ final myChannel = supabase.channel('room_1');
 
 // 2. Map listener events
 myChannel
-  .onPresence(
-    event: PresenceEvent.sync,
-    callback: (payload) {
-        final onlineUsers = myChannel.presenceState();
-        // Update your UI utilizing the synchronized mapping
-    }
-  )
-  .onPresence(
-    event: PresenceEvent.join,
-    callback: (payload) {
-        // Users popped online
-    }
-  )
-  .onPresence(
-    event: PresenceEvent.leave,
-    callback: (payload) {
-        // Users abruptly detached
-    }
-  )
+  .onPresenceSync((payload) {
+    final onlineUsers = myChannel.presenceState();
+    // Update your UI utilizing the synchronized mapping
+  })
+  .onPresenceJoin((payload) {
+    // Users popped online
+  })
+  .onPresenceLeave((payload) {
+    // Users abruptly detached
+  })
   .subscribe((status, [error]) async {
       // 3. Inform the server of YOUR state AFTER subscribing smoothly
       if (status == RealtimeSubscribeStatus.subscribed) {

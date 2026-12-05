@@ -15,8 +15,8 @@ Scaffolds and configures Flutter plugin packages, handling standard method chann
 Use the following decision tree to determine the plugin architecture and template:
 
 1. **Does the plugin require C/C++ native code via `dart:ffi`?**
-   * **Yes:** Use `--template=plugin_ffi`.
-     * *Note:* FFI plugins support bundling native code and method channel registration, but *not* method channels themselves.
+   * **Yes:** Use `--template=package_ffi`.
+     * *Note:* FFI packages support bundling native code, but *not* method channels themselves. Use the deprecated `--template=plugin_ffi` only when you need the Plugin API or iOS static linking.
    * **No:** Proceed to step 2.
 2. **Does the plugin require BOTH `dart:ffi` and Method Channels?**
    * **Yes:** Use `--template=plugin` (Non-FFI). You must configure FFI manually within the standard plugin structure.
@@ -44,9 +44,9 @@ Use the following decision tree to determine the plugin architecture and templat
    flutter create --org com.example --template=plugin --platforms=android,ios,macos -a kotlin -i swift my_plugin
    ```
    
-   *FFI Plugin Example:*
+   *FFI Package Example:*
    ```bash
-   flutter create --template=plugin_ffi my_ffi_plugin
+   flutter create --template=package_ffi my_ffi_plugin
    ```
 
 3. **Configure Federated Plugin Architecture (If Applicable)**
@@ -148,7 +148,7 @@ Use the following decision tree to determine the plugin architecture and templat
 
 ## Constraints
 
-* **Never** attempt to use Method Channels inside a package created with `--template=plugin_ffi`. If both are required, use `--template=plugin`.
+* **Never** attempt to use Method Channels inside a package created with `--template=package_ffi`. If both are required, use `--template=plugin`.
 * **Always** build the example project (`flutter build <platform>`) at least once before attempting to edit or analyze native Android (`build.gradle`), iOS (`.xcworkspace`), or Windows (`.sln`) files.
 * **Never** leave public members undocumented in the Dart API (`lib/<package_name>.dart`).
 * **Always** use the v2 Android embedding (`FlutterPlugin`). Do not rely solely on the deprecated `PluginRegistry.Registrar`.

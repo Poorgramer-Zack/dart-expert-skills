@@ -19,6 +19,7 @@ Provider's core philosophy is deeply rooted entirely upon Flutter's native `Inhe
 ```yaml
 dependencies:
   provider: ^6.1.5
+  material_ui: ^1.12.0
 ```
 
 ### 2. Best Practice: Architecture & Global Provisioning
@@ -118,7 +119,7 @@ Deploying `provider` implementations throughout Flutter commands enforcing absol
 
 **ViewModel Construction:**
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ViewModel rigorously inheriting ChangeNotifier, targeting precise localized Page-specific or functional domains
 class LoginViewModel extends ChangeNotifier {

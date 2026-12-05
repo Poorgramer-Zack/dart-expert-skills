@@ -1,13 +1,13 @@
 ---
 name: flutter-gorouter
-description: "Implements declarative Flutter routing using GoRouter v17 with URL-based navigation, deep linking, and authentication guards. Activates when configuring GoRoute path patterns, setting up StatefulShellRoute for persistent bottom navigation state, implementing ShellRoute for shared nested layouts, adding redirect guards with loop prevention (idempotent redirects), configuring deep links for iOS (FlutterDeepLinkingEnabled) or Android (intent-filters), debugging redirect loops or navigation stack issues, handling 404 error routes with errorBuilder, using named routes with path/query/extra parameters, or migrating from imperative Navigator.push to declarative routing. Ideal for Flutter web apps requiring URL bar synchronization, mobile apps with universal links or app links, or multi-level navigation hierarchies."
+description: "Implements declarative Flutter routing using GoRouter v18.x with URL-based navigation, deep linking, and authentication guards. Activates when configuring GoRoute path patterns, setting up StatefulShellRoute for persistent bottom navigation state, implementing ShellRoute for shared nested layouts, adding redirect guards with loop prevention (idempotent redirects), configuring deep links for iOS (FlutterDeepLinkingEnabled) or Android (intent-filters), debugging redirect loops or navigation stack issues, handling 404 error routes with errorBuilder, using named routes with path/query/extra parameters, or migrating from imperative Navigator.push to declarative routing. Ideal for Flutter web apps requiring URL bar synchronization, mobile apps with universal links or app links, or multi-level navigation hierarchies."
 metadata:
   last_modified: "2026-04-27 17:41:00 (GMT+8)"
 ---
 
 # GoRouter Declarative Navigation Guide (v18.x)
 
-> **Version notes (go_router 15 to 18, verified against go_router 18.1.4):** 15.0 made URLs case-sensitive (`/Home` and `/home` are different routes). 16.0 changed `GoRouteData` (type-safe routes). 17.0 makes ShellRoute navigation notify `GoRouter` observers by default. 18.0 requires Flutter 3.44+ and Dart 3.12+.
+> **Version notes (go_router 15 to 18, verified against go_router 18.1.5):** 15.0 made URLs case-sensitive (`/Home` and `/home` are different routes). 16.0 changed `GoRouteData` (type-safe routes). 17.0 makes ShellRoute navigation notify `GoRouter` observers by default. 18.0 requires Flutter 3.44+ and Dart 3.12+.
 
 
 ## Goal
@@ -19,10 +19,10 @@ Implement declarative routing using GoRouter, the official Flutter navigation so
 
 ```yaml
 dependencies:
-  go_router: ^18.1.4
+  go_router: ^18.1.5
 
 dev_dependencies:
-  go_router_builder: ^4.5.3  # Optional: for type-safe routes
+  go_router_builder: ^4.5.4  # Optional: for type-safe routes
 ```
 
 ### Phase 2: Define Routes
@@ -249,7 +249,7 @@ Deep links allow external URLs to open specific screens in your app. GoRouter ha
 
 **1. Enable Deep Linking (ios/Runner/Info.plist)**:
 ```xml
-<!-- REQUIRED for GoRouter deep linking to work -->
+<!-- Recommended: set this explicitly to ensure GoRouter deep linking works -->
 <key>FlutterDeepLinkingEnabled</key>
 <true/>
 

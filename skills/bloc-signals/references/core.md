@@ -1,6 +1,6 @@
 # BlocSignal core API
 
-Verified against `bloc_signals` 1.7.0 source.
+Verified against `bloc_signals` 1.10.0 source.
 
 ## Choose the container
 

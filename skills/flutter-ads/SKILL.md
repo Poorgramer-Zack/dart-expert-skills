@@ -1,14 +1,14 @@
 ---
 name: flutter-ads
-description: "Integrates Google Mobile Ads (AdMob) into Flutter using google_mobile_ads v7.x with Banner, Interstitial, Rewarded, and Native ad formats. Use this skill whenever implementing app monetization, adding AdMob ads to Flutter, fixing ad loading or display errors, managing ad lifecycle (preload/dispose), preventing memory leaks from undisposed ads, handling GDPR/ATT consent flows, troubleshooting AdMob dashboard integration, or any time the words 'AdMob', 'google_mobile_ads', 'banner ad', 'interstitial', 'rewarded ad', 'native ad', or 'ad monetization' appear in the request. Supports Android (GMA SDK 24.9+) and iOS (GMA SDK 12.14+)."
+description: "Integrates Google Mobile Ads (AdMob) into Flutter using google_mobile_ads v9.x with Banner, Interstitial, Rewarded, and Native ad formats. Use this skill whenever implementing app monetization, adding AdMob ads to Flutter, fixing ad loading or display errors, managing ad lifecycle (preload/dispose), preventing memory leaks from undisposed ads, handling GDPR/ATT consent flows, troubleshooting AdMob dashboard integration, or any time the words 'AdMob', 'google_mobile_ads', 'banner ad', 'interstitial', 'rewarded ad', 'native ad', or 'ad monetization' appear in the request. Supports Android (GMA SDK 25.5.0) and iOS (GMA SDK 13.11.0)."
 metadata:
   last_modified: "2026-04-01 14:35:00 (GMT+8)"
 ---
 
-# Flutter Ads Implementation (`google_mobile_ads` v7.x)
+# Flutter Ads Implementation (`google_mobile_ads` v9.x)
 
 ## Goal
-> Verified against `google_mobile_ads` 9.2.0 (requires Flutter 3.38.1+). The `InterstitialAd.load` and `RewardedAd.load` callback signatures below match this version.
+> Verified against `google_mobile_ads` 9.2.0 (requires Flutter 3.38.1+). This version pins Android GMA SDK 25.5.0 and iOS GMA SDK 13.11.0. The `InterstitialAd.load` and `RewardedAd.load` callback signatures below match this version.
 
 Integrate Google Mobile Ads securely and efficiently. Prevent memory leaks by strictly managing `AdWidget` lifecycles and ensure high fill-rates by pre-loading full-screen ads before they are needed.
 

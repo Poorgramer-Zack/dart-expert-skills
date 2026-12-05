@@ -30,9 +30,9 @@ When you create a project via `serverpod create myapp`, you get three modules:
 3.  **`myapp_flutter`**: Your Flutter App, which already automatically depends on `myapp_client`.
 
 ### Defining Data and API Contracts (Protocol)
-In `myapp_server/lib/src/protocol/`, define your database and API Models by writing YAML.
+In `myapp_server/lib/src/models/`, define your database and API Models in files with the `.spy.yaml` extension. Serverpod 4.x ignores plain `.yaml` model files.
 
-**Example: Defining a User model (`user.yaml`)**
+**Example: Defining a User model (`user.spy.yaml`)**
 ```yaml
 class: User
 table: user # Specifying a table name means it will be stored in the database
@@ -133,7 +133,7 @@ class UsersList extends _$UsersList {
    `serverpod create-migration`
    And execute it during deployment or server startup to upgrade PostgreSQL.
 2. **Authentication System (Auth)**:
-   Never reinvent the wheel! It is strongly recommended to use the official `serverpod_auth` module. It features built-in Email/Password, Google, and Apple social logins, and the frontend UI is already packaged (`serverpod_auth_email_flutter`, etc.).
+   Never reinvent the wheel! Use `serverpod_auth_idp_server` for server-side authentication (Email/Password, Google, Apple, Facebook, and more), with `serverpod_auth_idp_flutter` plus the per-provider packages (such as `serverpod_auth_idp_flutter_facebook`) on the client. The old `serverpod_auth` and `serverpod_auth_email_flutter` packages no longer exist.
 3. **Caching**:
    If some data is read extremely frequently and rarely changes, use the Session's built-in Redis cache:
    `await session.caches.local.put('my_key', myData);`
@@ -142,4 +142,4 @@ class UsersList extends _$UsersList {
 
 ## Constraints
 * Utilize Serverpod strictly for full-stack Dart projects ensuring the protocol YAML is the sole source of truth for both sides.
-* Make sure `serverpod generate` is run after every change to `.yaml` files or Endpoint files.
+* Make sure `serverpod generate` is run after every change to `.spy.yaml` files or Endpoint files.

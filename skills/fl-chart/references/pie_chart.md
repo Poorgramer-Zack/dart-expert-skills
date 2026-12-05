@@ -5,12 +5,12 @@
 | Property | Description | Default |
 |:---------|:-----------|:--------|
 | sections | List of [PieChartSectionData](#piechartsectiondata) | `[]` |
-| centerSpaceRadius | Free space in center; `double.infinity` = auto-calculated from view size; `0` = full pie | `double.nan` |
+| centerSpaceRadius | Free space in center; `double.infinity` = auto-calculated from view size; `0` = full pie | `double.infinity` |
 | centerSpaceColor | Color of center space | `Colors.transparent` |
 | sectionsSpace | Margin between sections (not supported on html-renderer) | `2` |
 | startDegreeOffset | Degree offset for section rotation (0-360) | `0` |
 | pieTouchData | [PieTouchData](#pietouchdata) | `PieTouchData()` |
-| borderData | [FlBorderData](./base_chart.md#flborderdata) | `FlBorderData()` |
+| borderData | [FlBorderData](./base_chart.md#flborderdata) | `FlBorderData(show: false)` |
 | titleSunbeamLayout | Rotate titles tangent to each section | `false` |
 
 ## PieChartSectionData
@@ -18,7 +18,7 @@
 | Property | Description | Default |
 |:---------|:-----------|:--------|
 | value | Weight of section (proportional to total) | `10` |
-| color | Section color | `Colors.red` |
+| color | Section color | `Color(0xFF00BCD4)` |
 | gradient | Gradient fill (provide either `color` or `gradient`) | `null` |
 | radius | Width/radius of the section | `40` |
 | showTitle | Show/hide title on section | `true` |

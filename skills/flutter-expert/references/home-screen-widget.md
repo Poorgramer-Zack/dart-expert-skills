@@ -193,7 +193,7 @@ Implements native home screen widgets (iOS and Android) for a Flutter applicatio
    ```
 
 ## Constraints
-* **Immutable Native Identifiers:** The `iOSName` and `androidName` in Dart MUST exactly match the Swift struct name and Kotlin class name respectively.
+* **Immutable Native Identifiers:** `iOSName` MUST match the WidgetKit `kind` declared when the widget is created (not the Swift struct name); `androidName` MUST match the Kotlin provider class name.
 * **App Group Prefix:** iOS App Group IDs MUST be prefixed with `group.` and match exactly in Xcode capabilities, Swift `UserDefaults(suiteName:)`, and Dart `HomeWidget.setAppGroupId()`.
 * **No Direct Flutter UI:** Never attempt to render Flutter widgets directly in the native widget lifecycle. You MUST use `renderFlutterWidget` to generate a static image if complex UI is required.
 * **Full Re-run Required:** Changing native code (PendingIntents, Layouts, Manifest) requires a full `flutter run`.

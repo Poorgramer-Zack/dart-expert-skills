@@ -18,6 +18,8 @@ void main() => runApp(ShadApp(home: HomePage()));
 
 ### Shadcn + Material Integration
 ```dart
+import 'package:material_ui/material_ui.dart';
+
 return ShadApp.custom(
   appBuilder: (context) => MaterialApp(
     theme: Theme.of(context),
@@ -25,6 +27,7 @@ return ShadApp.custom(
   ),
 );
 ```
+> shadcn_ui 0.60+ expects Material types from `material_ui`. If an older package still exports `package:flutter/material.dart` types, bridge them with `MaterialUiCompatibilityBridge`.
 
 ## Theme Customization
 

@@ -1,6 +1,6 @@
 # BlocSignal in Flutter
 
-Verified against `bloc_signals_flutter` 1.5.0 source.
+Verified against `bloc_signals_flutter` 1.6.0 source.
 
 ## Provide
 

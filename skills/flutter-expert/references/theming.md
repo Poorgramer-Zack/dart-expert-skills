@@ -103,7 +103,7 @@ Updates and manages Flutter application styling by migrating legacy Material 2 i
 
 6. **Decision Logic: Platform Idioms**
    Apply platform-specific adaptations based on the host OS to reduce cognitive load and build user trust.
-   * **Scrollbars:** IF desktop platform -> Set `thumbVisibility: true` (or `alwaysShown`). IF mobile -> Use default auto-hiding behavior.
+   * **Scrollbars:** IF desktop platform -> Set `thumbVisibility: true`. IF mobile -> Use default auto-hiding behavior.
    * **Text Selection:** IF text is informational and non-interactive -> Wrap in `SelectableText` to allow mouse selection on Web/Desktop.
    * **Button Ordering:** IF Windows -> Place confirmation button on the LEFT. IF macOS/Linux/Android/iOS -> Place confirmation button on the RIGHT.
 

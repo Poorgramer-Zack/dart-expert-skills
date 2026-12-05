@@ -395,4 +395,4 @@ If any issues persist after following this guide, consult platform-specific refe
 - Check the installed version with `flutter --version`. Local check on Flutter 3.47.9 stable: about 45 main packages resolve together and `flutter analyze` passes. Not every package in every skill was checked.
 - **Android (Flutter 3.44+):** AGP 9 uses built-in Kotlin by default. Apps and plugins that still apply `kotlin-android` (KGP) must migrate, or temporarily set `android.builtInKotlin=false`. See the official `migrate-to-built-in-kotlin` guide.
 - **iOS (Flutter 3.41+):** Xcode 27 requires the `UIScene` lifecycle. Unmodified `AppDelegate` projects are migrated automatically. Custom `AppDelegate` projects need the manual migration.
-- **Upcoming (Flutter 3.50):** the in-framework `material` and `cupertino` libraries are deprecated. Standalone `material_ui` and `cupertino_ui` 1.x packages are available now, and `go_router` 18 already depends on them.
+- **Since Flutter 3.50 (stable):** the in-framework `material` and `cupertino` libraries are deprecated. Use the standalone `material_ui` and `cupertino_ui` 1.x packages; `go_router` 18 already depends on them.

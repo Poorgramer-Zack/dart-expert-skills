@@ -470,7 +470,7 @@ class RegisterUseCase {
 ### ❌ Domain Layer Importing Flutter
 ```dart
 // BAD: Domain depends on Flutter
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class User {
   final Color favoriteColor; // ❌ Flutter dependency in Domain

@@ -16,11 +16,12 @@ Establish a reliable LINE Login implementation for Flutter applications. This gu
 ```yaml
 dependencies:
   flutter_line_sdk: ^3.0.0  # v3 requires Flutter 3.44+, iOS 15+
+  material_ui: ^1.12.0
 ```
 
 ### Provider Configuration
 #### iOS (`Info.plist` & Deployment Target)
-1.  **Deployment Target**: Must be iOS **13.0** or higher.
+1.  **Deployment Target**: Must be iOS **15.0** or higher.
     - Update `ios/Podfile`: `platform :ios, '15.0'`
 2.  **Info.plist**: Add `CFBundleURLTypes` and `LSApplicationQueriesSchemes`.
 ```xml
@@ -112,7 +113,7 @@ class LineAuthRepository {
 
 ### Complete Working Implementation
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_line_sdk/flutter_line_sdk.dart';
 
@@ -673,7 +674,7 @@ platform :ios, '15.0'  # Minimum required by flutter_line_sdk v3
 
 ```xml
 <!-- ios/Runner.xcodeproj/project.pbxproj -->
-<!-- Or set in Xcode: Runner → General → Deployment Target = 13.0 -->
+<!-- Or set in Xcode: Runner → General → Deployment Target = 15.0 -->
 ```
 
 ### 10. **Scope Not Granted**
@@ -694,9 +695,15 @@ final result = await LineSDK.instance.login(
   scopes: ['profile', 'openid', 'email'],
 );
 
-// Verify granted scopes:
-final accessToken = await LineSDK.instance.currentAccessToken;
-print('Granted scopes: ${accessToken?.scopes}');
+// Verify granted scopes from the login result:
+final emailLoginResult = await LineSDK.instance.login(
+  scopes: ['profile', 'openid', 'email'],
+);
+print('Granted scopes: ${emailLoginResult.scopes}');
+
+// AccessTokenVerifyResult reports the granted scopes as well:
+final verifyResult = await LineSDK.instance.verifyAccessToken();
+print('Granted scopes: ${verifyResult.scopes}');
 ```
 
 ---

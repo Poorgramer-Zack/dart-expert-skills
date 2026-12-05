@@ -8,7 +8,7 @@ metadata:
 # Jaspr Web Architecture Guide (v0.23.x)
 
 ## Goal
-[Jaspr](https://jaspr.site/) is a Dart web framework (current version: **0.22.x**).
+[Jaspr](https://jaspr.site/) is a Dart web framework (current version: **0.23.x**).
 
 Unlike Flutter Web (which draws pixels via Canvas and produces poor SEO), Jaspr compiles Dart to semantic HTML and CSS DOM elements. Use Jaspr for websites, blogs, landing pages, or any project requiring proper SEO.
 
@@ -62,7 +62,7 @@ Jaspr provides official Tailwind CSS integration via `jaspr_tailwind`.
 #### 2.1 Installation & Setup
 ```yaml
 dev_dependencies:
-  jaspr_tailwind: ^0.3.6  # does not resolve on Dart 3.13 (build_modules >=5 needs SDK <3.13); use Dart 3.12 or remove
+  jaspr_tailwind: ^0.3.6  # does not resolve on Dart 3.13+ (including 3.14): build_modules caps the SDK below 3.13; stay on Dart 3.12 or remove it until an update lands
 ```
 
 Create `web/styles.tw.css` with the Tailwind v4 CSS-first syntax:
@@ -219,7 +219,7 @@ void main() {
 Runs in a headless browser environment, testing whether the client correctly takes over via hydration and handles DOM interactions after receiving `initialStateData` from the server.
 
 ### 6. State Management with BlocSignal (`bloc_signals_jaspr`)
-Use `bloc_signals_jaspr` when a Jaspr app needs shared, event-driven state. It provides `BlocSignalProvider`, `BlocSignalBuilder`, `BlocSignalListener`, `BlocSignalSelector`, and `context.read/select`, all as Components. Verified with `jaspr` 0.23.5, `bloc_signals_jaspr` 1.3.0, and `bloc_signals` 1.7.0.
+Use `bloc_signals_jaspr` when a Jaspr app needs shared, event-driven state. It provides `BlocSignalProvider`, `BlocSignalBuilder`, `BlocSignalListener`, `BlocSignalSelector`, and `context.read/select`, all as Components. Verified with `jaspr` 0.23.5, `bloc_signals_jaspr` 1.4.0, and `bloc_signals` 1.10.0.
 - **Reference**: [references/bloc-signals.md](references/bloc-signals.md)
 - Keep bloc creation inside a provider in the page component. A top-level bloc is shared across SSR requests.
 

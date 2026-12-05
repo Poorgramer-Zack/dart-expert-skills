@@ -20,6 +20,7 @@ Implement a reliable, cross-platform Facebook Login using `flutter_facebook_auth
 ```yaml
 dependencies:
   flutter_facebook_auth: ^7.3.3
+  material_ui: ^1.12.0
 ```
 > **Swift only**: The iOS plugin is written in Swift. Objective-C Flutter projects are **not supported**. Ensure your Flutter project uses Swift as the default iOS language.
 
@@ -186,9 +187,10 @@ await FacebookAuth.instance.webAndDesktopInitialize(
   appId: "YOUR_APP_ID",
   cookie: true,
   xfbml: true,
-  version: "v26.0",
+  version: "v27.0",
 );
 ```
+> Graph API `v27.0` is Meta's current version; check Meta's official versioning docs for the effective date and treat Meta's published version as the source of truth.
 
 ---
 
@@ -211,7 +213,7 @@ await FacebookAuth.instance.webAndDesktopInitialize(
 
 ### Complete Working Implementation
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -404,7 +406,7 @@ Future<void> initializeFacebookWeb() async {
     appId: "YOUR_APP_ID",
     cookie: true,
     xfbml: true,
-    version: "v26.0",
+    version: "v27.0",
   );
 }
 ```
@@ -652,7 +654,7 @@ void main() async {
       appId: "YOUR_APP_ID",
       cookie: true,
       xfbml: true,
-      version: "v26.0",
+      version: "v27.0",
     );
   }
   

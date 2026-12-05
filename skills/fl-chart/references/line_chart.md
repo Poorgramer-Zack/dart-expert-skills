@@ -44,7 +44,7 @@
 | shadow | Shadow behind the line | `Shadow()` |
 | isStepLineChart | Draw as step line chart using `lineChartStepData` | `false` |
 | lineChartStepData | [LineChartStepData](#linechartstepdata) config (only if `isStepLineChart: true`) | `LineChartStepData()` |
-| errorIndicatorData | Error indicator config for FlSpot xError/yError | `ErrorIndicatorData()` |
+| errorIndicatorData | Error indicator config for FlSpot xError/yError | `FlErrorIndicatorData()` |
 
 ## LineChartStepData
 

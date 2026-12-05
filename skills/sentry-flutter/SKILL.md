@@ -13,9 +13,9 @@ Implement a robust observability and performance monitoring layer using Sentry's
 ## Instructions
 
 ### 1. Core Initialization (`sentry_flutter`)
-> **Version notes (sentry_flutter 10):** Requires Dart 3.12+ / Flutter 3.44+, Android `minSdk` 26, and Swift Package Manager for Apple platforms (CocoaPods removed). SDK profiling (`profilesSampleRate`) was removed. Tracing defaults to streaming: use `Sentry.startSpan` instead of `startTransaction` / `startChild`. Logs and metrics are always enabled (`enableLogs` / `enableMetrics` removed).
+> **Version notes (sentry_flutter 10):** Requires Dart 3.12+ / Flutter 3.44+, Android `minSdk` 24 (10.4.0+; 10.0–10.3 required 26), and Swift Package Manager for Apple platforms (CocoaPods removed). Latest release is 10.7.0. SDK profiling (`profilesSampleRate`) was removed. Tracing defaults to streaming: use `Sentry.startSpan` instead of `startTransaction` / `startChild`. Logs and metrics are always enabled (`enableLogs` / `enableMetrics` removed).
 
-You must initialize Sentry as early as possible in your application's lifecycle, wrapping `runApp` with `SentryWidget` to capture AssetBundle transaction times and basic UI interactions natively.
+You must initialize Sentry as early as possible in your application's lifecycle. To time AssetBundle loads, wrap the app with `DefaultAssetBundle(bundle: SentryAssetBundle())`. `SentryWidget` handles screenshots and user-interaction breadcrumbs; it does not instrument AssetBundle by itself.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -41,7 +41,10 @@ Future<void> main() async {
     },
     appRunner: () => runApp(
       SentryWidget(
-        child: const MyApp(),
+        child: DefaultAssetBundle(
+          bundle: SentryAssetBundle(),
+          child: const MyApp(),
+        ),
       ),
     ),
   );

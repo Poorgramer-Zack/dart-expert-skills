@@ -1,6 +1,6 @@
 # BlocSignal in Jaspr (`bloc_signals_jaspr`)
 
-Verified against `bloc_signals_jaspr` 1.3.0, `bloc_signals` 1.7.0, and `jaspr` 0.23.5 with `dart analyze`.
+Verified against `bloc_signals_jaspr` 1.4.0, `bloc_signals` 1.10.0, and `jaspr` 0.23.5 with `dart analyze`.
 
 ## Setup
 
@@ -8,8 +8,8 @@ Verified against `bloc_signals_jaspr` 1.3.0, `bloc_signals` 1.7.0, and `jaspr` 0
 dependencies:
   jaspr: ^0.23.5
   jaspr_router: ^0.9.0        # if you use routing
-  bloc_signals: ^1.7.0
-  bloc_signals_jaspr: ^1.3.0
+  bloc_signals: ^1.10.0
+  bloc_signals_jaspr: ^1.4.0
 ```
 
 `bloc_signals_jaspr` re-exports the core `bloc_signals` types. Import only `package:bloc_signals_jaspr/bloc_signals_jaspr.dart` plus `package:jaspr/dom.dart` for DOM elements.

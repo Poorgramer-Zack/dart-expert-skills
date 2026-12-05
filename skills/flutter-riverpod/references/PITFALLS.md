@@ -239,7 +239,6 @@ final widget = switch (userAsync) {
   AsyncData(:final value) => Text('Hello, ${value.name}'),
   AsyncLoading() => const CircularProgressIndicator(),
   AsyncError(:final error) => Text('Error: $error'),
-  _ => const SizedBox.shrink(),
 };
 ```
 

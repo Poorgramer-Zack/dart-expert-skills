@@ -8,7 +8,7 @@ metadata:
 # BLoC (Business Logic Component) Latest Version Best Practices Guide (v9.1.x)
 
 ## Goal
-Implements BLoC as the state management solution in Flutter to strongly decouple the UI presentation layer from the business logic layer. As of now, the latest version on pub.dev is roughly **9.1.1**.
+Implements BLoC as the state management solution in Flutter to strongly decouple the UI presentation layer from the business logic layer. As of now, the latest version on pub.dev is roughly **9.1.2**.
 
 This document compiles the best practices based on the latest `flutter_bloc` ecosystem.
 
@@ -205,7 +205,7 @@ BlocConsumer<AuthBloc, AuthState>(
 For medium-to-large projects, official peripheral packages are provided to resolve specific pain points. It is highly recommended to introduce them based on your scenario.
 
 #### 6.1 `bloc_test`: The Holy Grail of Unit Testing
-(Latest version roughly `^10.0.0`)
+(Latest version roughly `^10.0.1`)
 
 Writing solid state tests in Flutter has never been easy, but `bloc_test` provides an elegant and intuitive API specifically designed for testing Bloc/Cubit behavior.
 
@@ -274,7 +274,7 @@ void main() {
 ```
 
 #### 6.2 `bloc_concurrency`: The Gatekeeper Regulating Event Timing
-(Latest version roughly `^0.3.0`)
+(Latest version roughly `^0.3.1`)
 
 This is the biggest reason why you should choose `Bloc` over simplistic `Cubit`s or `Provider`s! When a user frantically clicks a button ten times in one second (e.g., hitting an API or submitting a form), you need precise control over how these Events are processed.
 
@@ -296,7 +296,7 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
 ```
 
 #### 6.3 `hydrated_bloc`: State Persistence (State Persistence)
-(Latest version roughly `^10.1.1`)
+(Latest version roughly `^11.0.1`; v11 changed the storage override to a named parameter.)
 
 If your App is killed by the system, and you want the user to instantly return to their previous state the next time they open it (e.g., maintaining shopping cart contents, dark mode preference). You no longer need to write SharedPreferences yourself!
 
@@ -320,7 +320,7 @@ class ThemeCubit extends HydratedCubit<ThemeMode> {
 ```
 
 #### 6.4 `replay_bloc`: Turning Back Time (Undo / Redo)
-(Latest version roughly `^0.3.0`)
+(Latest version roughly `^0.3.1`)
 
 Adding **"Undo"** and **"Redo"** features to your App becomes incredibly easy. For instance, in drawing Apps or complex forms, just change your `Bloc` to inherit from `ReplayBloc`.
 

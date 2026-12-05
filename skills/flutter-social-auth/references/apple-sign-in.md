@@ -1,6 +1,6 @@
 ---
 name: "flutter-apple-sign-in"
-description: "Best practices for implementing Sign in with Apple using sign_in_with_apple v7.x. Includes Apple Developer Portal setup (App ID, Service ID, Auth Keys), iOS/Android/Web configuration, server-side token validation, minimal viable examples, comprehensive error handling patterns, and critical edge cases."
+description: "Best practices for implementing Sign in with Apple using sign_in_with_apple v8.x. Includes Apple Developer Portal setup (App ID, Service ID, Auth Keys), iOS/Android/Web configuration, server-side token validation, minimal viable examples, comprehensive error handling patterns, and critical edge cases."
 metadata:
   last_modified: "2026-03-31 20:19:44 (GMT+8)"
 ---
@@ -20,6 +20,7 @@ Implement a compliant, cross-platform Sign in with Apple using `sign_in_with_app
 ```yaml
 dependencies:
   sign_in_with_apple: ^8.2.0  # v8 requires Flutter 3.44+ (Dart 3.12+)
+  material_ui: ^1.12.0
 ```
 
 ### Apple Developer Portal Setup
@@ -156,7 +157,7 @@ After receiving `authorizationCode` from the client, your server must:
 
 ### Complete Working Implementation
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 class AppleAuthService {

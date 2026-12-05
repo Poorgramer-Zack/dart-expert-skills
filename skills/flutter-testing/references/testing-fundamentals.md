@@ -72,7 +72,7 @@ Widget tests verify UI rendering and interaction. They must reside in the `test/
 *   Use `Matcher` to verify existence (`findsOneWidget`, `findsNothing`, `findsNWidgets`).
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -114,7 +114,7 @@ Integration tests run on real devices or emulators. They must reside in the `int
 *   Initialize `IntegrationTestWidgetsFlutterBinding`.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:my_app/main.dart' as app;

@@ -1,6 +1,6 @@
 # Testing BlocSignal
 
-Verified against `bloc_signals_test` 1.0.3. The sample below passed with `flutter test`.
+Verified against `bloc_signals_test` 1.1.0. The sample below passed with `flutter test`.
 
 ## Declarative tests with `blocSignalTest`
 

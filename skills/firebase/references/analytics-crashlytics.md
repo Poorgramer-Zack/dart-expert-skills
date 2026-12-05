@@ -64,6 +64,8 @@ Future<void> setUserProperties(String userId, String userTier) async {
 To automatically see which screens users visit the most, attach the `FirebaseAnalyticsObserver` to your `MaterialApp` or GoRouter instance.
 
 ```dart
+import 'package:material_ui/material_ui.dart';
+
 MaterialApp(
   navigatorObservers: [
     FirebaseAnalyticsObserver(analytics: FirebaseAnalytics.instance),

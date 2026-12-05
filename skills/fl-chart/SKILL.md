@@ -1,11 +1,11 @@
 ---
 name: fl-chart
-description: "Implements data visualization charts in Flutter using the fl_chart package (v1.3.1). Supports LineChart, BarChart, PieChart, ScatterChart, RadarChart, and CandlestickChart with implicit animations, touch interactivity, and pan/zoom transformations. Use when building any Flutter chart, graph, or data visualization — including line graphs for trends, bar charts for comparisons, pie/donut charts for proportions, scatter plots for distributions, radar charts for multi-axis comparisons, or candlestick charts for financial OHLC data. Also use when customizing chart axes, titles, tooltips, grid lines, touch callbacks, chart animations, or chart zoom/pan behavior."
+description: "Implements data visualization charts in Flutter using the fl_chart package (v1.3.2). Supports LineChart, BarChart, PieChart, ScatterChart, RadarChart, and CandlestickChart with implicit animations, touch interactivity, and pan/zoom transformations. Use when building any Flutter chart, graph, or data visualization — including line graphs for trends, bar charts for comparisons, pie/donut charts for proportions, scatter plots for distributions, radar charts for multi-axis comparisons, or candlestick charts for financial OHLC data. Also use when customizing chart axes, titles, tooltips, grid lines, touch callbacks, chart animations, or chart zoom/pan behavior."
 metadata:
   last_modified: "2026-04-02 17:12:00 (GMT+8)"
 ---
 
-# FL Chart — Flutter Data Visualization (v1.3.1)
+# FL Chart — Flutter Data Visualization (v1.3.2)
 
 ## Goal
 
@@ -17,10 +17,10 @@ Production-ready chart rendering in Flutter with implicit animations, touch inte
 
 ```yaml
 dependencies:
-  fl_chart: ^1.3.1
+  fl_chart: ^1.3.2
 ```
 
-Requires Flutter >=3.27.4, Dart SDK >=3.6.2.
+Requires Flutter >=3.47.0, Dart SDK >=3.13.0 (fl_chart 1.3.2 depends on `material_ui`, which sets this floor).
 
 ### 2. Choose Chart Type
 
@@ -410,7 +410,7 @@ Each chart has a full API reference with all properties, defaults, and data clas
 
 ## Constraints
 
-* **Version**: fl_chart ^1.3.1. The class names used in this skill (LineChartData, BarChartData, PieChartData, ScatterChartData, RadarChartData, FlSpot, AxisTitles, SideTitles, FlGridData, FlDotData, touch data classes) exist in the 1.3.1 sources (parameter-level review still pending). The 1.3.0 and 1.3.1 changelogs add GaugeChart and fix bugs without renaming any listed class.
+* **Version**: fl_chart ^1.3.2. The class names used in this skill (LineChartData, BarChartData, PieChartData, ScatterChartData, RadarChartData, FlSpot, AxisTitles, SideTitles, FlGridData, FlDotData, touch data classes) exist in the 1.3.2 sources (parameter-level review still pending). The 1.3.0 changelog adds GaugeChart; later patches fix bugs without renaming any listed class.
 * **Import**: `import 'package:fl_chart/fl_chart.dart';` — single import for all chart types.
 * **PieChart padding**: If wrapping PieChart in a padding widget, set `centerSpaceRadius: double.infinity` to prevent layout issues.
 * **Axis bounds**: Explicitly providing `minX/maxX/minY/maxY` improves performance over auto-calculation from data.

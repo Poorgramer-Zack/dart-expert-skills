@@ -1,11 +1,11 @@
 ---
 name: "riverpod-patterns"
-description: "Reference guide for Riverpod v3.3.x patterns. Covers code generation with @riverpod, manual Notifier/AsyncNotifier providers, unit and widget testing with ProviderContainer.test(), and experimental Mutations and offline persistence features."
+description: "Reference guide for Riverpod v3.5.x patterns. Covers code generation with @riverpod, manual Notifier/AsyncNotifier providers, unit and widget testing with ProviderContainer.test(), and experimental Mutations and offline persistence features."
 metadata:
   last_modified: "2026-04-01 15:50:00 (GMT+8)"
 ---
 
-# Riverpod v3.3.x Patterns
+# Riverpod v3.5.x Patterns
 
 ## Table of Contents
 
@@ -270,10 +270,12 @@ ref.listen<AsyncValue<void>>(saveProvider, (prev, next) {
 
 ```yaml
 dev_dependencies:
-  riverpod_generator: ^3.0.3
-  custom_lint: ^0.8.1
-  riverpod_lint: ^3.0.3 # verified lint set (resolves to 3.0.3); riverpod_lint 3.2.0 does not resolve with custom_lint 0.8.1; use build_runner ^2.15.1 (generator 4.0.8+ conflicts with custom_lint)
+  riverpod_generator: ^4.0.10
+  riverpod_lint: ^3.2.0
+  build_runner: ^2.17.1
 ```
+
+`riverpod_lint` 3.1.0+ is an `analysis_server_plugin`; enable it with `plugins: riverpod_lint: ^3.2.0` in `analysis_options.yaml` (no `custom_lint` needed).
 
 ### Provider and FutureProvider
 
@@ -501,6 +503,7 @@ final container = ProviderContainer.test(
     streamProvider.overrideWithValue(AsyncValue.loading()),
   ],
 );
+```
 
 ---
 

@@ -40,6 +40,7 @@ void main() {
 ```
 
 - Guard the binding with `kDebugMode` so release builds never use it. This snippet was analyzed with `flutter analyze` against `marionette_flutter` 0.7.0.
+- Keep the legacy `package:flutter/material.dart` import in this file until `marionette_flutter` migrates to `material_ui`. Version 0.7.0 uses `is` checks against legacy SDK Material types (`TextField`, `ButtonStyleButton`), so switching the app to `material_ui` makes those checks miss. `MaterialUiCompatibilityBridge` fixes theme and localization lookup, not type identity.
 - Standard Material widgets work without configuration. A custom design system needs `MarionetteConfiguration` (`isInteractiveElement`, `shouldStopTraversalAtElement`, `extractText`). Note: `isInteractiveWidget` and `shouldStopTraversal` are deprecated.
 - `enableSessionReports: true` lets each CLI call write a step log (see Session reports below).
 - `set-device-config` requires the root widget to be wrapped: `runApp(const MarionetteDeviceConfig(child: MyApp()));`.

@@ -19,7 +19,7 @@ dependencies:
   mockito: ^5.8.1
 
 dev_dependencies:
-  build_runner: ^2.16.0  # mockito 5.8.1 needs build <5; build_runner 2.17 (build 5) does not resolve with it
+  build_runner: ^2.16.0  # Keep 2.16.x: mockito 5.8.1 needs build <5, so build_runner 2.17.1 does not resolve
 ```
 
 #### 1.2 Generating Mock Classes
@@ -117,7 +117,7 @@ Drop-in enhancement for widget tests. Use `patrolWidgetTest` instead of `testWid
 
 ```yaml
 dev_dependencies:
-  patrol_finders: ^3.7.0
+  patrol_finders: ^3.7.1
 ```
 
 ```dart
@@ -149,7 +149,7 @@ Use `patrolTest` for flows that cross the Flutter/OS boundary:
 
 ```yaml
 dev_dependencies:
-  patrol: ^4.11.0
+  patrol: ^4.12.0
 ```
 
 ```bash
@@ -192,19 +192,18 @@ Patrol 4.0 reorganized native interactions into semantic categories. `$.native` 
 ```dart
 // Mobile (both Android + iOS)
 await $.platform.mobile.pressHome();
-await $.platform.mobile.pressBack();
 await $.platform.mobile.openNotifications();
 await $.platform.mobile.grantPermissionWhenInUse();
-await $.platform.mobile.grantPermissionAlways();
+await $.platform.mobile.grantPermissionOnlyThisTime();
 await $.platform.mobile.denyPermission();
-await $.platform.mobile.pressDoubleRecentApps();
 
 // Android-specific
-await $.platform.android.openNotifications();
-await $.platform.android.tap(Selector(text: 'Allow'));
+await $.platform.android.pressBack();
+await $.platform.android.pressDoubleRecentApps();
+await $.platform.android.tap(Selector(text: 'Allow').android);
 
 // iOS-specific
-await $.platform.iOS.dismissSafariPrompt();
+await $.platform.ios.tap(IOSSelector(text: 'Continue'));
 
 // Web
 await $.platform.web.clearCookies();
@@ -256,16 +255,17 @@ void main() {
 
 Golden tests capture a widget as an image and compare it with a stored baseline, so unintended visual changes fail the build. Use them for design-system components, complex layouts, and cross-platform consistency.
 
-> **Package:** use `alchemist`. `golden_toolkit` is discontinued. The steps below were verified with `alchemist` 0.14.1 and `flutter test`.
+> **Package:** use `alchemist`. `golden_toolkit` is discontinued. The steps below were verified with `alchemist` 0.15.0 and `flutter test`.
 
 #### 5.1 Basic Golden Test Workflow
 
 **Step 1: Add the dependency**
 ```yaml
 dev_dependencies:
-  alchemist: ^0.14.1
+  alchemist: ^0.15.0
   flutter_test:
     sdk: flutter
+  material_ui: ^1.12.0
 ```
 
 **Step 2: Configure the test runner** (`test/flutter_test_config.dart`)
@@ -285,7 +285,7 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) {
 **Step 3: Write golden tests**
 ```dart
 import 'package:alchemist/alchemist.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   goldenTest(
@@ -327,7 +327,7 @@ Put several `GoldenTestScenario` entries in one `GoldenTestGroup(children: [...]
 * Prefer `Mocktail` when rapid iteration speed is the top priority and manual fallback configuration is acceptable. Use `Mockito` when type-safety and automatic generation are preferred.
 * Use `patrol_finders` (`patrolWidgetTest`) for widget tests that need cleaner finder syntax — no native setup required, runs with `flutter test`.
 * Use full `patrol` package (with `patrol test` CLI) **only** when the test flow requires native OS interaction (permissions, push notifications, WebViews, system dialogs).
-* **NEVER use `$.native.*`** — deprecated since Patrol 4.0. Use `$.platform.mobile.*`, `$.platform.android.*`, `$.platform.iOS.*`, or `$.platform.web.*` instead.
-* **ALWAYS use `loadAppFonts()` in `test/flutter_test_config.dart`** when implementing golden tests to prevent font rendering inconsistencies.
+* **NEVER use `$.native.*`** — deprecated since Patrol 4.0. Use `$.platform.mobile.*`, `$.platform.android.*`, `$.platform.ios.*`, or `$.platform.web.*` instead.
+* **Use the alchemist CI variant (Ahem font)** for font-independent golden output, and keep an explicit size in every scenario.
 * **Set explicit `surfaceSize`** in golden tests to ensure cross-platform pixel-perfect consistency.
-* **Use tolerance thresholds (0.01-0.05)** for golden comparators to handle minor antialiasing differences across platforms.
+* **No built-in tolerance:** golden comparisons are exact. If minor antialiasing differences must be ignored, implement a custom `goldenFileComparator`; there is no built-in tolerance setting.

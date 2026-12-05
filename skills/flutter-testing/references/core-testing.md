@@ -68,7 +68,7 @@ Use the `testWidgets` environment provided by `flutter_test`.
 
 #### 3.1 Basic UI Testing
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

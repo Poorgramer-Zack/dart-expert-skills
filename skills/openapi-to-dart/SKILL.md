@@ -33,7 +33,7 @@ dependencies:
 
 dev_dependencies:
   build_runner: ^2.17.1
-  freezed: ^4.0.3               # if using Freezed (4.x conflicts with custom_lint/riverpod_lint)
+  freezed: ^4.0.3               # if using Freezed (4.x conflicts with custom_lint 0.8.1; works with riverpod_lint 3.1.0+)
   json_serializable: ^6.15.2
 ```
 

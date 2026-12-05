@@ -1,6 +1,6 @@
 ---
 name: flutter-hive
-description: "Hive CE (Community Edition v2.19.x) NoSQL object database for Flutter providing blazing-fast key-value and object storage with TypeAdapters. Use this skill when implementing offline-first architecture, high-performance local data caching, NoSQL document-style object stores, custom TypeAdapter serialization for complex objects, lazy loading boxes for memory efficiency, encrypted boxes (HiveAES encryption), database compaction for size optimization, storing large datasets without SQL schema overhead, implementing local-first sync patterns, or migrating from SQLite to NoSQL. Supports primitive types, custom objects, lists, and maps. Ideal for apps requiring ultra-fast read/write operations (microsecond latency), object persistence without ORM complexity, or local-first data architecture."
+description: "Hive CE (Community Edition v2.24.x) NoSQL object database for Flutter providing blazing-fast key-value and object storage with TypeAdapters. Use this skill when implementing offline-first architecture, high-performance local data caching, NoSQL document-style object stores, custom TypeAdapter serialization for complex objects, lazy loading boxes for memory efficiency, encrypted boxes (HiveAES encryption), database compaction for size optimization, storing large datasets without SQL schema overhead, implementing local-first sync patterns, or migrating from SQLite to NoSQL. Supports primitive types, custom objects, lists, and maps. Ideal for apps requiring ultra-fast read/write operations (microsecond latency), object persistence without ORM complexity, or local-first data architecture."
 metadata:
   last_modified: "2026-04-27 17:41:00 (GMT+8)"
 ---
@@ -16,8 +16,8 @@ Implement high-performance NoSQL object storage using Hive CE (Community Edition
 
 ```yaml
 dependencies:
-  hive_ce: ^2.23.3
-  hive_ce_flutter: ^2.5.0
+  hive_ce: ^2.24.0
+  hive_ce_flutter: ^2.6.0
 
 dev_dependencies:
   hive_ce_generator: ^1.12.1
@@ -117,11 +117,16 @@ final box = Hive.box<User>('users');
 await box.add(User(id: '1', name: 'John', email: 'john@example.com', createdAt: DateTime.now()));
 
 // Put with custom key
+final user = User(id: '1', name: 'John', email: 'john@example.com', createdAt: DateTime.now());
 await box.put('user_1', user);
 
-// Update (if model extends HiveObject)
-user.name = 'Jane';
-await user.save();
+// Update (immutable model): replace the object at the same key
+await box.put('user_1', User(
+  id: user.id,
+  name: 'Jane',
+  email: user.email,
+  createdAt: user.createdAt,
+));
 ```
 
 **Read**:
@@ -131,9 +136,6 @@ final user = box.get('user_1');
 
 // Get all values
 final allUsers = box.values.toList();
-
-// Filter
-final activeUsers = box.values.where((u) => u.isActive).toList();
 
 // Get at index
 final firstUser = box.getAt(0);
@@ -202,7 +204,7 @@ box.watch(key: 'user_1').listen((event) {
 // Compact box to reclaim space
 await box.compact();
 
-// Auto-compact on close
+// Compaction is not automatic on close — call compact() when needed
 await box.close();
 ```
 

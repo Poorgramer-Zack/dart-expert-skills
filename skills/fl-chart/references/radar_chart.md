@@ -23,9 +23,9 @@
 | Property | Description | Default |
 |:---------|:-----------|:--------|
 | dataEntries | List of [RadarEntry](#radarentry) | `[]` |
-| fillColor | Dataset fill color | `Colors.black12` |
+| fillColor | Dataset fill color | `Color(0xFF00BCD4)` |
 | fillGradient | Dataset fill gradient | `null` |
-| borderColor | Dataset border color | `Colors.blueAccent` |
+| borderColor | Dataset border color | `Color(0xFF00BCD4)` |
 | borderWidth | Dataset border width | `2.0` |
 | entryRadius | Radius of each entry dot | `5.0` |
 

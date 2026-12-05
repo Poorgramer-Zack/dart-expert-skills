@@ -17,7 +17,7 @@
 | baselineY | Y-axis baseline | `0` |
 | extraLinesData | [ExtraLinesData](./base_chart.md#extralinesdata) — vertical lines are ignored in BarChart | `ExtraLinesData()` |
 | rotationQuarterTurns | Rotate chart 90° per quarter turn (1 = horizontal bar chart) | `0` |
-| errorIndicatorData | Error indicator for rod `toYErrorRange` | `ErrorIndicatorData()` |
+| errorIndicatorData | Error indicator for rod `toYErrorRange` | `FlErrorIndicatorData()` |
 
 ## BarChartAlignment
 

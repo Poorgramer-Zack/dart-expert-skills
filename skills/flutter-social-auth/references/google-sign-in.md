@@ -16,7 +16,8 @@ Implement a reliable, cross-platform Google Sign-In using `google_sign_in ^7.2.0
 ```yaml
 dependencies:
   google_sign_in: ^7.2.0
-  firebase_auth: ^7.0.1 # Optional but recommended for backend session
+  firebase_auth: ^7.1.0 # Optional but recommended for backend session
+  material_ui: ^1.12.0
 ```
 
 ### 2. Provider Configuration
@@ -105,6 +106,8 @@ void _handleAuthEvent(GoogleSignInAuthenticationEvent event) {
 Use `supportsAuthenticate()` to determine the correct UI approach (native dialog vs. web SDK button).
 
 ```dart
+import 'package:google_sign_in_web/web_only.dart' as gsi;
+
 Widget buildSignInButton() {
   if (GoogleSignIn.instance.supportsAuthenticate()) {
     return ElevatedButton(
@@ -118,8 +121,9 @@ Widget buildSignInButton() {
       child: const Text('Sign in with Google'),
     );
   } else {
-    // On web, must use the SDK-rendered button
-    return GoogleSignInWebButton(); // from google_sign_in_web
+    // On web, the SDK renders the button; renderButton() returns a view type
+    // for HtmlElementView.
+    return HtmlElementView(viewType: gsi.renderButton());
   }
 }
 ```
@@ -181,7 +185,7 @@ final serverAuth = await account.authorizationClient.authorizeServer(scopes);
 
 ### Complete Working Implementation
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 class GoogleAuthService {
@@ -220,8 +224,8 @@ class GoogleAuthService {
     try {
       await _googleSignIn.authenticate();
       return _currentUser;
-    } on PlatformException catch (e) {
-      _handlePlatformException(e);
+    } on GoogleSignInException catch (e) {
+      _handleGoogleSignInException(e);
       return null;
     } catch (e) {
       print('❌ Unexpected error: $e');
@@ -238,20 +242,23 @@ class GoogleAuthService {
   GoogleSignInAccount? get currentUser => _currentUser;
 }
 
-// Error handler with specific cases
-void _handlePlatformException(PlatformException e) {
+// Error handler for v7 exceptions
+void _handleGoogleSignInException(GoogleSignInException e) {
   switch (e.code) {
-    case 'sign_in_canceled':
+    case GoogleSignInExceptionCode.canceled:
       print('ℹ️ User canceled sign-in');
       break;
-    case 'sign_in_failed':
-      print('❌ Sign-in failed: ${e.message}');
+    case GoogleSignInExceptionCode.clientConfigurationError:
+      print('❌ Client configuration error: ${e.description}');
       break;
-    case 'network_error':
-      print('🌐 Network error during sign-in');
+    case GoogleSignInExceptionCode.interrupted:
+      print('⚠️ Sign-in interrupted: ${e.description}');
       break;
-    default:
-      print('❌ Platform error ${e.code}: ${e.message}');
+    case GoogleSignInExceptionCode.uiUnavailable:
+      print('❌ Sign-in UI unavailable: ${e.description}');
+      break;
+    case GoogleSignInExceptionCode.unknownError:
+      print('❌ Sign-in error ${e.code}: ${e.description}');
   }
 }
 
@@ -287,39 +294,43 @@ class GoogleSignInButton extends StatelessWidget {
 
 | Error Code | Description | Solution |
 |------------|-------------|----------|
-| `ApiException: 10` | Developer error / OAuth misconfiguration | Verify SHA fingerprints + complete OAuth consent screen |
-| `sign_in_canceled` | User closed the sign-in dialog | Handle gracefully, no retry needed |
-| `sign_in_failed` | Generic sign-in failure | Check network, app configuration |
-| `network_error` | No internet connection | Show offline UI, allow retry |
-| `invalid_account` | Account doesn't exist or is disabled | Prompt user to select different account |
+| `canceled` | User closed the sign-in dialog | Handle gracefully, no retry needed |
+| `clientConfigurationError` | Missing or invalid platform configuration | Check client ID, URL schemes, and OAuth consent screen |
+| `interrupted` | Sign-in flow was interrupted | Retry the sign-in |
+| `uiUnavailable` | No usable sign-in UI on this platform | Fall back or retry later |
+| `unknownError` | Unspecified failure | Log details, implement a fallback |
+| `ApiException: 10` | Android native configuration error | Verify SHA fingerprints + complete OAuth consent screen |
 
 ### Error Handler Implementation
 ```dart
 class GoogleSignInErrorHandler {
   static String getUserMessage(dynamic error) {
-    if (error is PlatformException) {
+    if (error is GoogleSignInException) {
       switch (error.code) {
-        case 'sign_in_canceled':
+        case GoogleSignInExceptionCode.canceled:
           return 'Sign-in was canceled. Please try again.';
-        case 'network_error':
-          return 'No internet connection. Check your network.';
-        case 'sign_in_failed':
+        case GoogleSignInExceptionCode.clientConfigurationError:
+          return 'Configuration error. Please contact support.';
+        case GoogleSignInExceptionCode.interrupted:
+          return 'Sign-in was interrupted. Please try again.';
+        case GoogleSignInExceptionCode.uiUnavailable:
+          return 'Sign-in is unavailable right now. Try again later.';
+        case GoogleSignInExceptionCode.unknownError:
           return 'Sign-in failed. Please try again later.';
-        default:
-          return 'An error occurred. Please try again.';
       }
     }
-    
+
     if (error.toString().contains('ApiException: 10')) {
       return 'Configuration error. Please contact support.';
     }
-    
+
     return 'Unexpected error. Please try again.';
   }
 
   static bool shouldRetry(dynamic error) {
-    if (error is PlatformException) {
-      return error.code == 'network_error' || error.code == 'sign_in_failed';
+    if (error is GoogleSignInException) {
+      return error.code == GoogleSignInExceptionCode.interrupted ||
+             error.code == GoogleSignInExceptionCode.unknownError;
     }
     return false;
   }

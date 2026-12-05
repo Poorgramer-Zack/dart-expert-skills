@@ -27,6 +27,8 @@ Configures and implements internationalization (i18n) and localization (l10n) in
      flutter_localizations:
        sdk: flutter
      intl: any
+     material_ui: ^1.12.0
+     cupertino_ui: ^1.1.7
 
    flutter:
      generate: true
@@ -74,10 +76,12 @@ Configures and implements internationalization (i18n) and localization (l10n) in
    ```
 
 5. **Initialize Root App**
-   Import the generated localizations file and configure the root `MaterialApp` or `CupertinoApp`.
+   Import the generated localizations file and configure the root `MaterialApp` or `CupertinoApp`. Import `GlobalWidgetsLocalizations` with `show` so `flutter_localizations` does not also export `GlobalMaterialLocalizations` and `GlobalCupertinoLocalizations`, which would clash with the versions from `material_ui` and `cupertino_ui`.
    ```dart
-   import 'package:flutter_localizations/flutter_localizations.dart';
-   import 'package:your_app_name/l10n/app_localizations.dart'; // Adjust path based on synthetic-package setting
+   import 'package:cupertino_ui/cupertino_ui.dart' show DefaultCupertinoLocalizations, GlobalCupertinoLocalizations;
+   import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
+   import 'package:material_ui/material_ui.dart';
+   import 'package:your_app_name/l10n/app_localizations.dart';
 
    // Inside your root widget build method:
    return MaterialApp(
@@ -96,9 +100,10 @@ Configures and implements internationalization (i18n) and localization (l10n) in
      home: const MyHomePage(),
    );
    ```
+   For a Cupertino-only app, use `CupertinoApp` with `localizationsDelegates: const [AppLocalizations.delegate, ...GlobalCupertinoLocalizations.delegates]`; `GlobalCupertinoLocalizations` comes from `cupertino_ui`.
 
 6. **Handle Isolated Widgets (If Applicable)**
-   If a `TextField` or `CupertinoTabBar` throws a missing `MaterialLocalizations` or `Localizations` ancestor error, inject a `Localizations` widget directly above it.
+   If a `TextField` or `CupertinoTabBar` throws a missing `MaterialLocalizations` or `Localizations` ancestor error, inject a `Localizations` widget directly above it. `DefaultMaterialLocalizations` comes from `material_ui`, `DefaultCupertinoLocalizations` from `cupertino_ui`, and `DefaultWidgetsLocalizations` from `flutter/widgets` (re-exported by `material_ui`).
    ```dart
    Localizations(
      locale: const Locale('en', 'US'),
@@ -125,7 +130,7 @@ Configures and implements internationalization (i18n) and localization (l10n) in
    Run `flutter gen-l10n`. Verify that `app_localizations.dart` is generated successfully. If compilation fails with "No MaterialLocalizations found" or "CupertinoTabBar requires a Localizations parent", traverse up the widget tree from the failing widget and ensure `localizationsDelegates` are properly provided.
 
 ## Constraints
-* **No Synthetic Packages:** Since Flutter 3.32, generated l10n is written into the source tree. Use `synthetic-package: false` in `l10n.yaml`, keep `flutter: generate: true` in `pubspec.yaml` (required), and never import `package:flutter_gen`. Source: official guide `flutter-generate-i10n-source`.
+* **No Synthetic Packages:** Since Flutter 3.32, generated l10n is written into the source tree. Keep `flutter: generate: true` in `pubspec.yaml` (required), and never import `package:flutter_gen`. The `synthetic-package` option was removed in Flutter 3.50; do not add it to `l10n.yaml` (`true` fails the build, and `false` only prints a warning). Source: official guide `flutter-generate-i10n-source`.
 * **Widget Requirements:** `TextField` MUST have a `MaterialLocalizations` ancestor. `CupertinoTabBar` MUST have a `Localizations` ancestor.
 * **Complex Locales:** Always use `Locale.fromSubtags` for languages requiring script codes (e.g., Chinese `zh_Hans`, `zh_Hant`).
 * **ARB Syntax:** Ensure all placeholders used in `.arb` strings are explicitly defined in the corresponding `@` metadata object.

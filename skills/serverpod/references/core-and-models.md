@@ -6,7 +6,7 @@ metadata:
 # Serverpod Core Architecture and Data Models (Core & Models)
 
 ## Goal
-Implements Serverpod's "Data structure as contract" core philosophy. By reading `.yaml` files in the root directory, Serverpod automatically generates full-stack, Type-safe Dart code (including Server-side ORM and Client-side API).
+Implements Serverpod's "Data structure as contract" core philosophy. By reading `.spy.yaml` model files, Serverpod automatically generates full-stack, Type-safe Dart code (including Server-side ORM and Client-side API).
 
 ## Instructions
 
@@ -17,7 +17,7 @@ A standard Serverpod project contains three main directories:
 3. **`<project>_flutter`** (or other frontend): Your frontend project. You only need to import the Client package and initialize it here.
 
 ### Defining Data Models and Relations
-Under `<project>_server/lib/src/models/`, create `.yaml` files to define data structures. **Serverpod generates not only object properties but also PostgreSQL Migrations and a powerful ORM.**
+Under `<project>_server/lib/src/models/`, create `.spy.yaml` files to define data structures (Serverpod 4.x ignores plain `.yaml` files). **Serverpod generates not only object properties but also PostgreSQL Migrations and a powerful ORM.**
 
 #### 2.1 Basic Model
 ```yaml
@@ -92,5 +92,5 @@ serverpod create-migration
 ```
 
 ## Constraints
-* Always treat the configuration files in `<project>_server/lib/src/models/*.yaml` as the supreme source of truth for the database schema.
+* Always treat the configuration files in `<project>_server/lib/src/models/*.spy.yaml` as the supreme source of truth for the database schema.
 * Do not bypass Serverpod's migration scripts; always use `serverpod create-migration` when making schema changes.

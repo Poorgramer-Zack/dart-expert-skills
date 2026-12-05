@@ -143,7 +143,7 @@ static void _backgroundWorker(SendPort mainSendPort) async {
 Bind the asynchronous isolate computation to the UI using `FutureBuilder` to ensure the main thread remains responsive.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class UserListScreen extends StatefulWidget {
   const UserListScreen({super.key});

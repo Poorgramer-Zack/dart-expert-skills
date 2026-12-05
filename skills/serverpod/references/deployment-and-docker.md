@@ -62,5 +62,5 @@ If you find writing Docker Compose deployments difficult, the community provides
 3. **Enable Redis (If Multiple Machines)**: If your Docker is distributed across >= 2 machines by a Load balancer, you must forcibly enable Redis Distributed Cache to ensure state synchronization.
 
 ## Constraints
-* Ensure production passwords are never hardcoded and always injected via the `SERVERPOD_PASSWORDS` environment variable.
+* Ensure production passwords are never hardcoded and always injected via `SERVERPOD_PASSWORD_<key>` environment variables. The built-in database and Redis passwords use `SERVERPOD_DATABASE_PASSWORD` and `SERVERPOD_REDIS_PASSWORD`.
 * Make sure you correctly assign `--role serverless` if you choose to deploy stateless on platforms like Cloud Run.

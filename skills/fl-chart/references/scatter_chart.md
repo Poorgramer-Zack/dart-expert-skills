@@ -9,15 +9,14 @@
 | scatterTouchData | [ScatterTouchData](#scattertouchdata) | `ScatterTouchData()` |
 | showingTooltipIndicators | Spot indices for manual tooltip display (disable touches first) | `[]` |
 | rotationQuarterTurns | Rotate chart 90° per quarter turn | `0` |
-| errorIndicatorData | Error indicator for spot xError/yError | `ErrorIndicatorData()` |
+| errorIndicatorData | Error indicator for spot xError/yError | `FlErrorIndicatorData()` |
 
 ## ScatterSpot
 
 | Property | Description | Default |
 |:---------|:-----------|:--------|
 | show | Show/hide spot | `true` |
-| radius | Spot radius | `8` |
-| color | Spot color | auto-calculated |
+| dotPainter | Painter for the spot dot | `FlDotCirclePainter(radius: 6)`; color is chosen from `Colors.primaries` |
 | renderPriority | Sort order to manage overlap | `0` |
 | xError | [FlErrorRange](./base_chart.md#flerrorrange) for x-axis error | `null` |
 | yError | [FlErrorRange](./base_chart.md#flerrorrange) for y-axis error | `null` |

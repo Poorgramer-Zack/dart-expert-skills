@@ -3,7 +3,7 @@ name: flutter-genui
 description: "Generative UI (GenUI) for Flutter with the genui 0.10 package (SurfaceController, A2uiTransportAdapter, Conversation, Surface) and an LLM backend such as Firebase AI Logic (firebase_ai). Use when the layout must come from model output, for chat-based UI generation, prompt-to-UI systems, or AI-driven dashboards. Do not use for static screens."
 metadata:
   last_modified: "2026-11-10"
-  package_versions: "genui 0.10.4, firebase_ai 5.1.0, firebase_core 5.1.0 (verified with flutter analyze on Flutter 3.47.9)"
+  package_versions: "genui 0.10.4, firebase_ai 5.2.0, firebase_core 5.2.0 (verified with flutter analyze on Flutter 3.47.9)"
 ---
 
 # Flutter Generative UI (GenUI)
@@ -15,7 +15,7 @@ Render UI that an AI model generates at runtime, using `genui` 0.10. Use it only
 
 ### 1. Setup
 ```bash
-flutter pub add genui firebase_ai firebase_core
+flutter pub add genui firebase_ai firebase_core material_ui
 ```
 - macOS and iOS: allow outbound network access in `{ios,macos}/Runner/*.entitlements` with `com.apple.security.network.client` set to `true`.
 - Initialize Firebase and configure GenUI logging before `runApp`. `DefaultFirebaseOptions` comes from the FlutterFire CLI.
@@ -24,7 +24,15 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   configureLogging(logCallback: (level, msg) => debugPrint('GenUI $level: $msg'));
-  runApp(const MaterialApp(home: GenUiPage()));
+  runApp(
+    MaterialApp(
+      // genui 0.10.4 still uses the legacy SDK Material types. Bridge the
+      // theme and localizations until genui migrates to package:material_ui.
+      // ignore: deprecated_member_use
+      builder: (context, child) => MaterialUiCompatibilityBridge(child: child!),
+      home: const GenUiPage(),
+    ),
+  );
 }
 ```
 
@@ -41,9 +49,9 @@ Future<void> main() async {
 This file compiles with `flutter analyze` against the pinned versions.
 ```dart
 import 'package:firebase_ai/firebase_ai.dart';
-import 'package:flutter/material.dart';
 import 'package:genui/genui.dart' hide TextPart;
 import 'package:genui/genui.dart' as genui;
+import 'package:material_ui/material_ui.dart';
 
 class GenUiPage extends StatefulWidget {
   const GenUiPage({super.key});

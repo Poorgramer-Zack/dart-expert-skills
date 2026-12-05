@@ -371,7 +371,7 @@ testWidgets('Timer widget cleans up', (tester) async {
 ## Constraints
 
 * **Always wrap test widgets in MaterialApp/CupertinoApp** unless explicitly testing widgets that don't require material/cupertino dependencies.
-* **Use `loadAppFonts()` in CI/CD** to eliminate font rendering inconsistencies.
+* **Use the alchemist CI variant (Ahem font)** to eliminate font rendering inconsistencies in CI.
 * **Mock all external dependencies** (network, database, file I/O) to avoid flaky tests.
 * **Set explicit surface sizes** in golden tests for cross-platform consistency.
 * **Never use `pumpAndSettle()` with infinite animations** - use `pump(Duration)` instead.

@@ -159,7 +159,7 @@ class LoginPage extends StatelessWidget {
 ```
 
 ## Constraints
-* **The Dependency Rule Strictness:** The `domain/` directory MUST NEVER import anything from `data/` or `presentation/`. It must never import `package:flutter/material.dart` or any GUI frameworks.
+* **The Dependency Rule Strictness:** The `domain/` directory MUST NEVER import anything from `data/` or `presentation/`. It must never import `package:material_ui/material_ui.dart`, `package:cupertino_ui/cupertino_ui.dart`, or any other GUI framework.
 * **UseCase Granularity:** Do not create massive `GodUseCases`. Every UseCase should ideally have a single `call()` method representing exactly one user action or business flow.
 * **Model vs Entity Isolation:** The Presentation layer must only receive Domain `Entities` from UseCases. The UI should never directly interact with `Models` (DTOs) preventing JSON structures from bleeding into standard UI components natively.
 * **No Logic in Views:** Flutter Widgets must remain completely passive. They solely dispatch events to the State Management layer and render states received.

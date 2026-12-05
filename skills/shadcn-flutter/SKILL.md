@@ -40,6 +40,7 @@ Refer to these detailed guides for implementation:
 - **Native Alignment**: When using Material/Cupertino integration, always wrap with `ShadAppBuilder` to ensure overlays (Toasts/Dialogs) render correctly.
 
 ## Version Notes (verified)
-- `shadcn_ui` 0.59.0 requires Flutter 3.41+ (Dart 3.11+) for variable font weights.
+- `shadcn_ui` 0.61.2 requires Flutter 3.47+ (Dart 3.11+) for variable font weights.
+- Since 0.60, `shadcn_ui` uses `package:material_ui/material_ui.dart` instead of `package:flutter/material.dart`. Run `dart fix --apply --code=migrate_design_widgets` to migrate an existing app.
 - Form fields must use a `String` `id`. `ShadForm` stores values with `String` keys (see the shadcn_ui changelog).
 - Use `ShadFormState.setFieldValue(id, value)` to set one field programmatically. `ShadFormState.setValue(map)` merges a whole map of values into the form.

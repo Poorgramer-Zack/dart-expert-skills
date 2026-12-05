@@ -3,7 +3,7 @@ name: bloc-signals
 description: Implement, review, test, and migrate Dart and Flutter code that uses BlocSignal (bloc_signals, bloc_signals_flutter, bloc_signals_test), the BLoC-style API built on signals. Use this when the code imports package:bloc_signals, extends BlocSignal or CubitSignal, uses BlocSignalProvider, BlocSignalBuilder, BlocSignalListener, or context.select, or when the user asks how BlocSignal differs from flutter_bloc or wants to move from BLoC to synchronous signal-based state.
 metadata:
   last_modified: "2026-11-10"
-  package_versions: "bloc_signals 1.7.0, bloc_signals_flutter 1.5.0, bloc_signals_test 1.0.3"
+  package_versions: "bloc_signals 1.10.0, bloc_signals_flutter 1.6.0, bloc_signals_test 1.1.0, bloc_signals_jaspr 1.4.0"
   source: "https://github.com/RandalSchwartz/BlocSignal (MIT). Upstream agent skill: plugins/bloc-signals/skills/bloc-signals/"
 ---
 
@@ -40,4 +40,4 @@ BlocSignal keeps the BLoC event model (events in, state out) on top of Rody Davi
 - Optional: `bloc_signals_lint`, `bloc_signals_hydrate`, `bloc_signals_replay`, `bloc_signals_riverpod`, `bloc_signals_devtools`, `bloc_signals_jaspr`.
 
 ## Validation
-Run `flutter analyze` and the nearest tests. The examples in these references were compiled and tested against `bloc_signals` 1.7.0, `bloc_signals_flutter` 1.5.0, and `bloc_signals_test` 1.0.3.
+Run `flutter analyze` and the nearest tests. The examples in these references were compiled and tested against `bloc_signals` 1.10.0, `bloc_signals_flutter` 1.6.0, and `bloc_signals_test` 1.1.0; the optional integrations include `bloc_signals_jaspr` 1.4.0.

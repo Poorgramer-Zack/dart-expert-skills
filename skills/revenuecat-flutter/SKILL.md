@@ -1,11 +1,11 @@
 ---
 name: revenuecat-flutter
-description: "Integrates RevenueCat in-app purchases and subscriptions into Flutter apps using `purchases_flutter` (v11.x). Use when implementing paywalls, checking entitlements via `CustomerInfo`, configuring `PurchasesConfiguration` for iOS or Android, displaying paywalls with `purchases_ui_flutter`, handling purchase errors via `PurchasesErrorHelper`, restoring purchases, integrating RevenueCat with Riverpod or Bloc, presenting the Customer Center, handling web purchase redemption, or calling `Purchases.logIn` for cross-device purchase sync."
+description: "Integrates RevenueCat in-app purchases and subscriptions into Flutter apps using `purchases_flutter` (v12.x). Use when implementing paywalls, checking entitlements via `CustomerInfo`, configuring `PurchasesConfiguration` for iOS or Android, displaying paywalls with `purchases_ui_flutter`, handling purchase errors via `PurchasesErrorHelper`, restoring purchases, integrating RevenueCat with Riverpod or Bloc, presenting the Customer Center, handling web purchase redemption, or calling `Purchases.logIn` for cross-device purchase sync."
 metadata:
   last_modified: "2026-04-27 17:41:00 (GMT+8)"
 ---
 
-# RevenueCat (Flutter) Latest Version Best Practices Guide (v11.x)
+# RevenueCat (Flutter) Latest Version Best Practices Guide (v12.x)
 
 ## Goal
 RevenueCat is the industry-standard solution for handling In-App Purchases (IAP) and subscriptions in mobile applications. In Flutter, the official package is `purchases_flutter` (paired with `purchases_ui_flutter` for pre-built paywall UI).
@@ -27,14 +27,22 @@ In traditional IAP development, developers often focus on "which Product ID the 
 #### 2.1 Install Packages
 ```yaml
 dependencies:
-  purchases_flutter: ^11.0.1  # v11: Android Kotlin 2.1+, compileSdk 35, Play Billing Library 9
+  purchases_flutter: ^12.1.0  # v12: Swift Package Manager only, Flutter 3.41+/Dart 3.11+, Android minSdk 24
   # 🌟 Highly Recommended: Use the official native UI checkout templates (Paywalls) to reduce the pain of building your own UI
-  purchases_ui_flutter: ^11.0.1 
+  purchases_ui_flutter: ^12.1.0 
 ```
+
+> [!WARNING]
+> **v12.0 Breaking Changes (verified from CHANGELOG)**: `purchases_flutter` v12 drops CocoaPods and requires Swift Package Manager on Apple platforms, requires Flutter 3.41+/Dart 3.11+, and raises Android `minSdk` to 24. Update your `android/app/build.gradle`:
+> ```gradle
+> defaultConfig {
+>     minSdkVersion 24
+> }
+> ```
 
 #### 2.2 Platform Specific Configurations (Extremely Important)
 *   **Android (`AndroidManifest.xml`)**: Be sure to set the main Activity's `launchMode` to `singleTask` or `singleTop`. Otherwise, unexpected behaviors like canceled purchases might occur when the user switches back from the Google Play payment screen.
-*   **iOS**: Ensure Xcode 14.0+, and the deployment target is generally recommended to be iOS 13.0+.
+*   **iOS**: Ensure Xcode 27+ (the generation supported by Flutter 3.50), and the deployment target is generally recommended to be iOS 13.0+.
 
 #### 2.3 Initialization (On App Startup)
 Complete the initialization as early as possible, either in `main()` or before the App UI renders.
@@ -70,7 +78,7 @@ Future<void> initPlatformState() async {
 ```
 
 > [!WARNING]
-> **v10.0 Breaking Change — Min Android SDK 21 → 23**: purchases_flutter v10 updates to Billing Library 8.3.0, raising the minimum Android SDK from API 21 to API 23 (Android 6). Update your `android/app/build.gradle`:
+> **v10.0 Breaking Change (historical) — Min Android SDK 21 → 23**: purchases_flutter v10 raised the minimum Android SDK from API 21 to API 23 (Android 6). This is history; v12 now requires API 24 (see the v12 warning above). The v10-era setting was:
 > ```gradle
 > defaultConfig {
 >     minSdkVersion 23  // was 21 in v9
@@ -200,15 +208,15 @@ try {
 ## Constraints
 * Always check `entitlements.all['your_entitlement']?.isActive` instead of checking the presence of active subscriptions or product IDs.
 * Ensure you configure the `Purchases` singleton before making any other RevenueCat calls.
-* **v10+ Android**: `minSdkVersion` must be 23 or higher. Apps still targeting API 21/22 must remain on v9.
+* **Android**: v12 requires `minSdkVersion` 24 or higher (v10–v11 required 23). Apps still targeting API 21/22 must remain on v9.
 
-## Old Patterns (pre-v10)
+## Old Patterns (legacy v9 only)
 
 ```yaml
-# Pre-v10 line (v9.x, latest 9.16.2). Supports Android API 21+; use only if you cannot raise minSdk to 23.
+# Legacy v9 only (latest 9.16.2); do not use on the main 12.x line. Supports Android API 21+; use only if you cannot raise minSdk to 24.
 dependencies:
   purchases_flutter: ^9.16.2
   purchases_ui_flutter: ^9.16.2
 ```
 
-In v9, a workaround allowed restoring consumed one-time products on Android. This workaround is removed in v10. If you relied on it, configure those products as non-consumable in the RevenueCat dashboard before upgrading.
+In v9, a workaround allowed restoring consumed one-time products on Android. It was removed in v10 and is still absent in v12. If you relied on it, configure those products as non-consumable in the RevenueCat dashboard before upgrading.
